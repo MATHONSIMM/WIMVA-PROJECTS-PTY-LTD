@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="@(ViewData["Description"] ?? "WIMVA Projects (Pty) Ltd — Building, Creating, Transforming. Expert construction, metalwork, aluminium windows, glass balustrades and carpentry in South Africa.")" />
+  <title>@ViewData["Title"] — WIMVA Projects (Pty) Ltd</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+  <link rel="icon" type="image/png" href="~/images/Logo.png" />
+</head>
+<body>
+
+<!-- ══ TOP BAR ══════════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-contact">
+        <a href="tel:+27656499256"><i class="bi bi-telephone-fill"></i> 065 649 9256</a>
+        <a href="mailto:enquiries@wimvaprojects.co.za"><i class="bi bi-envelope-fill"></i> enquiries@wimvaprojects.co.za</a>
+      </div>
+      <div class="topbar-social">
+        <span class="topbar-hours"><i class="bi bi-clock"></i> Mon–Fri 07:00–17:00 · Sat 08:00–13:00</span>
+        <a href="https://wa.me/27656499256" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="site-navbar" id="siteNav">
+  <div class="container nav-container">
+    <a class="navbar-brand" href="/">
+      <img src="~/images/Logo.png" alt="WIMVA Projects Logo" />
+      <div class="brand-text">
+        WIMVA Projects
+        <span>(Pty) Ltd</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-menu" id="navMenu">
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Shop" ? "active" : "")" asp-controller="Home" asp-action="Shop"><i class="bi bi-shop"></i> Shop</a></li>
+        <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")" asp-controller="Home" asp-action="About">About</a></li>
+
+        <!-- SERVICES MEGA DROPDOWN -->
+        <li class="nav-item has-dropdown">
+          <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Services" ? "active" : "")" asp-controller="Home" asp-action="Services">
+            Services <i class="bi bi-chevron-down dropdown-arrow"></i>
+          </a>
+          <div class="mega-dropdown">
+            <div class="mega-dropdown-inner">
+              <div class="mega-col">
+                <div class="mega-category">
+                  <span class="mega-category-label"><i class="bi bi-tools"></i> Manufacturing</span>
+                  <ul>
+                    <li><a href="/Home/Services#furniture"><i class="bi bi-house-door"></i> Furniture Manufacturing &amp; Cabinetry</a></li>
+                    <li><a href="/Home/Services#carpentry"><i class="bi bi-hammer"></i> Carpentry &amp; Woodwork</a></li>
+                    <li><a href="/Home/Services#smokers"><i class="bi bi-fire"></i> Custom Braai &amp; Smoker Units</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mega-col">
+                <div class="mega-category">
+                  <span class="mega-category-label"><i class="bi bi-window"></i> Aluminium &amp; Glass</span>
+                  <ul>
+                    <li><a href="/Home/Services#aluminium"><i class="bi bi-columns-gap"></i> Aluminium Windows &amp; Doors</a></li>
+                    <li><a href="/Home/Services#balustrades"><i class="bi bi-layers"></i> Glass Balustrades &amp; Staircases</a></li>
+                    <li><a href="/Home/Services#patio"><i class="bi bi-sun"></i> Patio Enclosures &amp; Skylights</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mega-col">
+                <div class="mega-category">
+                  <span class="mega-category-label"><i class="bi bi-wrench-adjustable"></i> Metalwork &amp; Construction</span>
+                  <ul>
+                    <li><a href="/Home/Services#welding"><i class="bi bi-lightning-charge"></i> Welding &amp; Metal Fabrication</a></li>
+                    <li><a href="/Home/Services#carports"><i class="bi bi-car-front"></i> Steel Carports &amp; Pergolas</a></li>
+                    <li><a href="/Home/Services#renovations"><i class="bi bi-buildings"></i> Building &amp; Renovations</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mega-cta">
+                <div class="mega-cta-inner">
+                  <i class="bi bi-chat-quote-fill mega-cta-icon"></i>
+                  <h4>Free Site Visit</h4>
+                  <p>Get a no-obligation quote for your project.</p>
+                  <a href="/Home/Contact" class="btn-mega-cta">Get a Quote</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Gallery" ? "active" : "")" asp-controller="Home" asp-action="Gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")" asp-controller="Home" asp-action="Contact">Contact</a></li>
+      </ul>
+
+      <a href="/Home/Contact" class="btn-nav-cta">Get a Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MAIN CONTENT ════════════════════════════════════════ -->
+<main>
+  @RenderBody()
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <img src="~/images/Logo.png" alt="WIMVA Projects" />
+            <h5>WIMVA Projects <span>(Pty) Ltd</span></h5>
+            <p>Building. Creating. Transforming. South Africa's trusted partner for construction, metalwork, aluminium, and bespoke carpentry.</p>
+            <a href="https://wa.me/27656499256" target="_blank" rel="noopener" class="footer-wa-btn">
+              <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+            <li><a asp-controller="Home" asp-action="Services">Services</a></li>
+            <li><a asp-controller="Home" asp-action="Gallery">Gallery</a></li>
+            <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6 class="footer-heading">Our Services</h6>
+          <ul class="footer-links">
+            <li><a asp-controller="Home" asp-action="Services">Furniture &amp; Cabinetry</a></li>
+            <li><a asp-controller="Home" asp-action="Services">Aluminium Windows &amp; Doors</a></li>
+            <li><a asp-controller="Home" asp-action="Services">Glass Balustrades</a></li>
+            <li><a asp-controller="Home" asp-action="Services">Welding &amp; Fabrication</a></li>
+            <li><a asp-controller="Home" asp-action="Services">Building &amp; Renovations</a></li>
+            <li><a asp-controller="Home" asp-action="Services">Patio Enclosures</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6 class="footer-heading">Contact Us</h6>
+          <ul class="footer-contact-list">
+            <li>
+              <i class="bi bi-person-fill"></i>
+              <span>Wilfred — Director</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone-fill"></i>
+              <a href="tel:+27656499256">065 649 9256</a>
+            </li>
+            <li>
+              <i class="bi bi-envelope-fill"></i>
+              <a href="mailto:enquiries@wimvaprojects.co.za">enquiries@wimvaprojects.co.za</a>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Gauteng &amp; surrounding regions, SA</span>
+            </li>
+            <li>
+              <i class="bi bi-clock-fill"></i>
+              <span>Mon–Fri 07:00–17:00 · Sat 08:00–13:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&copy; @DateTime.Now.Year WIMVA Projects (Pty) Ltd. All rights reserved.</span>
+      <span>Built by <strong>M-Tech Business Solutions</strong></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll-to-top -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

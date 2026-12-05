@@ -1,0 +1,37 @@
+## .NET / ASP.NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+*.swp
+*.swo
+
+## Secrets
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+*.pfx
+*.p12
+
+## Logs
+*.log
+logs/
+
+## NuGet
+packages/
+*.nupkg
+project.lock.json
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Node (if any)
+node_modules/
+
+## Claude / IDE
+.claude/settings.local.json
+download-shop-images.ps1

@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WIMVA Projects (Pty) Ltd — Building · Creating · Transforming</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+:root{
+  --navy:#1B2B5E;--navy-d:#0f1a3a;--navy-l:#243570;
+  --gold:#C9A84C;--gold-l:#e0bf72;--gold-d:#a8893a;
+  --white:#fff;--off:#f8f7f4;--text:#2c2c2c;--muted:#6c757d;
+  --border:#dee2e6;--shadow:rgba(27,43,94,0.18);
+  --r:8px;--t:0.35s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold);text-decoration:none;transition:color var(--t)}
+h1,h2,h3,h4,h5{font-weight:700;line-height:1.2;color:var(--navy)}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:none}
+
+/* ═══ NAVBAR ═══ */
+.navbar{background:var(--navy)!important;padding:.7rem 0;position:sticky;top:0;z-index:1050;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.navbar-brand img{height:48px}
+.navbar-brand .brand-text{color:#fff;font-size:1rem;font-weight:700;letter-spacing:.02em;line-height:1.15}
+.navbar-brand .brand-text span{display:block;font-size:.68rem;font-weight:400;color:var(--gold-l);letter-spacing:.1em;text-transform:uppercase}
+.nav-link{color:rgba(255,255,255,.85)!important;font-weight:500;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:.5rem 1rem!important;position:relative;transition:color var(--t)!important}
+.nav-link::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.nav-link:hover,.nav-link.active{color:var(--gold)!important}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.navbar-toggler{border-color:var(--gold)!important}
+.navbar-toggler-icon{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(201,168,76,1)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")!important}
+
+/* ═══ MEGA MENU ═══ */
+.nav-item.dropdown{position:static}
+.mega-menu{position:absolute;left:0;right:0;background:var(--white);box-shadow:0 16px 48px rgba(11,20,58,.18);border-top:3px solid var(--gold);border-radius:0 0 var(--r) var(--r);padding:2rem;z-index:2000;display:none;animation:megaFade .22s ease}
+.mega-menu.show{display:block}
+@keyframes megaFade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.mega-menu-header{font-size:.65rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:.5rem;margin-bottom:1rem}
+.mega-item{display:flex;align-items:flex-start;gap:.85rem;padding:.7rem .85rem;border-radius:6px;cursor:pointer;transition:background var(--t);border:1px solid transparent}
+.mega-item:hover{background:var(--off);border-color:var(--border)}
+.mega-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--navy),var(--navy-l));border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;flex-shrink:0;transition:transform var(--t)}
+.mega-item:hover .mega-icon{transform:scale(1.1)}
+.mega-item-title{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:.15rem}
+.mega-item-desc{font-size:.75rem;color:var(--muted);line-height:1.4}
+.mega-cta{background:linear-gradient(135deg,var(--navy),var(--navy-l));border-radius:var(--r);padding:1.5rem;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:200px}
+.mega-cta h5{color:#fff;margin-bottom:.5rem}
+.mega-cta p{color:rgba(255,255,255,.75);font-size:.8rem;flex:1;margin-bottom:1.25rem}
+.mega-cta-btn{display:inline-block;background:var(--gold);color:var(--navy-d);padding:.55rem 1.25rem;border-radius:50px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.mega-cta-btn:hover{background:var(--gold-l);color:var(--navy-d)}
+.nav-item .nav-link.dropdown-toggle::after{display:inline-block;margin-left:.4em;vertical-align:.2em;content:'';border-top:.35em solid;border-right:.35em solid transparent;border-left:.35em solid transparent;color:var(--gold)}
+
+/* ═══ HERO ═══ */
+.hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;overflow:hidden;background:var(--navy-d)}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.hero-slide.active{opacity:.4}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,20,58,.85) 0%,rgba(27,43,94,.5) 60%,rgba(0,0,0,.2) 100%)}
+.hero-content{position:relative;z-index:3;color:#fff}
+.hero-pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.18);border:1px solid var(--gold);color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.4rem 1rem;border-radius:50px;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);color:#fff;font-weight:900;line-height:1.05;margin-bottom:1.5rem}
+.hero h1 em{color:var(--gold);font-style:normal;position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;background:var(--gold);border-radius:2px}
+.hero-desc{font-size:1.1rem;color:rgba(255,255,255,.82);max-width:560px;margin-bottom:2.5rem;line-height:1.7}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.hero-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);font-size:.75rem;padding:.3rem .75rem;border-radius:4px;letter-spacing:.06em}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.scroll-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:scrollBounce 1.5s infinite}
+@keyframes scrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* BUTTONS */
+.btn-gold{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:var(--navy-d);border:2px solid var(--gold);padding:.8rem 2rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;border-radius:50px;transition:all var(--t)}
+.btn-gold:hover{background:transparent;color:var(--gold);text-decoration:none}
+.btn-outline-w{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);padding:.8rem 2rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;border-radius:50px;transition:all var(--t)}
+.btn-outline-w:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+
+/* SECTIONS */
+.section{padding:6rem 0}
+.section-sm{padding:4rem 0}
+.section-dark{background:var(--navy);color:#fff}
+.section-dark h2,.section-dark h3,.section-dark h4,.section-dark h5{color:#fff}
+.section-dark p,.section-dark li{color:rgba(255,255,255,.8)}
+.section-alt{background:var(--off)}
+.section-label{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;padding:.2rem .6rem;background:rgba(201,168,76,.1);border-radius:3px}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:1rem}
+.gold-line{width:48px;height:3px;background:var(--gold);border-radius:2px;margin:1rem 0 2rem}
+
+/* STATS */
+.stats-strip{background:linear-gradient(135deg,var(--navy-d),var(--navy-l));padding:0;overflow:hidden}
+.stat-item{padding:2.5rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,.08);position:relative}
+.stat-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .5s ease}
+.stat-item.visible::before{transform:scaleX(1)}
+.stat-num{font-size:3rem;font-weight:900;color:var(--gold);line-height:1;display:block}
+.stat-lbl{font-size:.75rem;color:rgba(255,255,255,.65);letter-spacing:.12em;text-transform:uppercase;margin-top:.4rem;display:block}
+
+/* ACTIVITY ICONS */
+.activity-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:2rem 1.5rem;text-align:center;transition:all var(--t);position:relative;overflow:hidden}
+.activity-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform var(--t)}
+.activity-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px var(--shadow);border-color:var(--gold)}
+.activity-card:hover::before{transform:scaleX(1)}
+.activity-icon{width:70px;height:70px;background:linear-gradient(135deg,var(--navy),var(--navy-l));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;color:var(--gold);font-size:1.6rem;transition:transform var(--t)}
+.activity-card:hover .activity-icon{transform:rotate(10deg) scale(1.1)}
+.activity-card h5{color:var(--navy);font-size:.95rem;margin-bottom:.5rem}
+.activity-card p{font-size:.82rem;color:var(--muted);margin:0}
+
+/* ═══ HOME SERVICES CAROUSEL ═══ */
+.home-svc-carousel{position:relative;overflow:hidden}
+.home-svc-track{display:flex;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.home-svc-slide{min-width:100%;position:relative;cursor:pointer}
+.home-svc-slide img{width:100%;height:460px;object-fit:cover;display:block}
+.home-svc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,20,58,.96) 0%,rgba(11,20,58,.45) 55%,transparent 100%)}
+.home-svc-content{position:absolute;bottom:0;left:0;right:0;padding:2.5rem 2.2rem 2rem;color:#fff;z-index:2}
+.home-svc-num{font-size:.65rem;font-weight:800;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem}
+.home-svc-content h3{color:#fff;font-size:1.35rem;margin-bottom:.5rem}
+.home-svc-content p{color:rgba(255,255,255,.8);font-size:.88rem;margin-bottom:1rem;line-height:1.6}
+.home-svc-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.25rem}
+.home-svc-tag{font-size:.7rem;background:rgba(201,168,76,.18);border:1px solid var(--gold);color:var(--gold-l);padding:.2rem .6rem;border-radius:3px}
+.home-svc-cta{display:inline-flex;align-items:center;gap:.5rem;color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold);padding:.4rem 1rem;border-radius:4px;transition:all var(--t)}
+.home-svc-cta:hover{background:var(--gold);color:var(--navy-d)}
+.hsc-controls{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0 0}
+.hsc-btn{width:40px;height:40px;background:var(--navy);border:none;border-radius:50%;color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all var(--t);flex-shrink:0}
+.hsc-btn:hover{background:var(--gold);color:var(--navy)}
+.hsc-dots{display:flex;gap:.45rem;align-items:center}
+.hsc-dot{width:8px;height:8px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all var(--t);padding:0}
+.hsc-dot.active{background:var(--gold);width:22px;border-radius:4px}
+.hsc-counter{font-size:.8rem;color:var(--muted);font-weight:600}
+
+/* SERVICE DETAIL CARDS */
+.svc-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;height:100%;transition:all var(--t)}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 16px 50px var(--shadow)}
+.svc-card-img{height:200px;object-fit:cover;width:100%;transition:transform .6s ease}
+.svc-card:hover .svc-card-img{transform:scale(1.05)}
+.svc-card-body{padding:1.5rem}
+.svc-num{font-size:.65rem;font-weight:800;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+.svc-card h5{color:var(--navy);margin:.5rem 0;font-size:1rem}
+.svc-card ul{list-style:none;padding:0;margin:0}
+.svc-card ul li{font-size:.82rem;color:var(--muted);padding:.3rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.5rem}
+.svc-card ul li:last-child{border:none}
+.svc-card ul li::before{content:'▸';color:var(--gold);flex-shrink:0;margin-top:1px}
+
+/* SERVICE SLIDER (services section) */
+.service-slider{position:relative;overflow:hidden;border-radius:var(--r)}
+.service-track{display:flex;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.service-slide{min-width:100%;position:relative}
+.service-slide img{width:100%;height:420px;object-fit:cover}
+.service-info{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(11,20,58,.95) 0%,rgba(11,20,58,.5) 70%,transparent 100%);padding:2.5rem 2rem 2rem;color:#fff}
+.service-info h3{color:#fff;font-size:1.3rem;margin-bottom:.5rem}
+.service-info p{color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:.75rem}
+.service-info ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.service-info ul li{font-size:.75rem;background:rgba(201,168,76,.2);border:1px solid var(--gold);color:var(--gold-l);padding:.2rem .6rem;border-radius:3px}
+.slider-controls{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.slider-btn{width:40px;height:40px;background:var(--navy);border:none;border-radius:50%;color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all var(--t)}
+.slider-btn:hover{background:var(--gold);color:var(--navy)}
+.slider-dots{display:flex;gap:.5rem}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all var(--t);padding:0}
+.slider-dot.active{background:var(--gold);width:24px;border-radius:4px}
+.slide-counter{font-size:.8rem;color:var(--muted);font-weight:600}
+
+/* PROCESS */
+.process-wrap{display:flex;gap:0;position:relative}
+.process-wrap::before{content:'';position:absolute;top:30px;left:60px;right:60px;height:2px;background:linear-gradient(to right,var(--gold),var(--gold-l),var(--gold));z-index:0}
+.process-step{flex:1;text-align:center;padding:1.5rem 1rem;position:relative;z-index:1}
+.step-num{width:60px;height:60px;background:var(--navy);border:3px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:var(--gold);margin:0 auto 1.25rem;position:relative;z-index:2;transition:all var(--t)}
+.process-step:hover .step-num{background:var(--gold);color:var(--navy);transform:scale(1.15)}
+.process-step h4{color:var(--navy);font-size:.95rem;margin-bottom:.5rem}
+.process-step p{font-size:.82rem;color:var(--muted)}
+
+/* GALLERY */
+.gallery-filter-wrap{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.gf-btn{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.45rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all var(--t)}
+.gf-btn.active,.gf-btn:hover{background:var(--navy);border-color:var(--navy);color:var(--gold)}
+.gallery-grid{columns:3;gap:12px}
+@media(max-width:991px){.gallery-grid{columns:2}}
+@media(max-width:575px){.gallery-grid{columns:1}}
+.gallery-item{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;border-radius:6px;cursor:pointer}
+.gallery-item img{width:100%;display:block;transition:transform .6s ease}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,20,58,.85) 0%,transparent 55%);opacity:0;transition:opacity var(--t);display:flex;align-items:flex-end;padding:.75rem;color:#fff;font-size:.78rem;font-weight:500;line-height:1.3}
+.gallery-item:hover .gallery-overlay{opacity:1}
+
+/* VALUE CARDS */
+.value-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}
+.value-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:1.75rem;transition:all var(--t)}
+.value-card:hover{background:rgba(201,168,76,.1);border-color:var(--gold);transform:translateY(-4px)}
+.value-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--gold),var(--gold-d));border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:1.2rem;margin-bottom:1rem}
+.value-card h5{color:#fff;font-size:.95rem;margin-bottom:.5rem}
+.value-card p{font-size:.82rem;color:rgba(255,255,255,.65);margin:0}
+
+/* CONTACT */
+.contact-form-wrap{background:#fff;border-radius:var(--r);padding:2.5rem;box-shadow:0 12px 48px var(--shadow)}
+.contact-info-wrap{background:var(--navy);border-radius:var(--r);padding:2.5rem;height:100%}
+.contact-info-wrap h3{color:var(--gold);margin-bottom:1.75rem}
+.c-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.c-item:last-of-type{border:none;margin-bottom:0;padding-bottom:0}
+.c-icon{width:42px;height:42px;background:rgba(201,168,76,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;font-size:1rem}
+.c-item strong{color:#fff;display:block;margin-bottom:.2rem;font-size:.88rem}
+.c-item p{color:rgba(255,255,255,.75);font-size:.85rem;margin:0}
+.form-label{font-weight:700;font-size:.8rem;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.form-control,.form-select{border:1.5px solid var(--border);border-radius:6px;padding:.65rem 1rem;font-size:.9rem;transition:all var(--t)}
+.form-control:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.18);outline:none}
+
+/* FOOTER */
+footer{background:var(--navy-d);color:rgba(255,255,255,.7);padding:4rem 0 1.5rem}
+footer h6{color:var(--gold);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem}
+footer ul{list-style:none;padding:0}
+footer ul li{margin-bottom:.4rem}
+footer ul li a{color:rgba(255,255,255,.65);font-size:.85rem;transition:color var(--t)}
+footer ul li a:hover{color:var(--gold)}
+.footer-brand .brand-name{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.footer-brand .brand-name span{color:var(--gold)}
+.footer-brand p{font-size:.85rem;max-width:270px;line-height:1.6}
+.footer-bottom{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.footer-bottom span{color:var(--gold)}
+.social-link{width:36px;height:36px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:.95rem;transition:all var(--t)}
+.social-link:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,var(--navy),var(--navy-l));position:relative;overflow:hidden;padding:5rem 0}
+.cta-band::before{content:'';position:absolute;top:-50%;right:-10%;width:600px;height:600px;border-radius:50%;border:1px solid rgba(201,168,76,.1);pointer-events:none}
+.gold-divider{width:100%;height:4px;background:linear-gradient(to right,transparent,var(--gold),var(--gold-l),var(--gold),transparent)}
+
+/* PAGE HERO */
+.page-hero{background:linear-gradient(160deg,var(--navy-d) 0%,var(--navy) 100%);padding:5rem 0 3.5rem;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--gold),var(--gold-l),var(--gold))}
+.page-hero h1{color:#fff;font-size:clamp(2rem,4.5vw,3.2rem)}
+.breadcrumb-item a{color:var(--gold)}
+.breadcrumb-item.active{color:rgba(255,255,255,.55)}
+.breadcrumb-item+.breadcrumb-item::before{color:rgba(255,255,255,.3)}
+
+/* PAGE NAV (preview only) */
+.pnav{background:#111;padding:.5rem 1rem;position:sticky;top:0;z-index:2000;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.pnav-btn{background:transparent;border:1px solid #444;color:#aaa;padding:.3rem .8rem;border-radius:4px;cursor:pointer;font-size:.75rem;transition:all .2s}
+.pnav-btn.active,.pnav-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.pnav-label{color:#555;font-size:.7rem;margin-left:.5rem}
+.page-tab{display:none}.page-tab.active{display:block}
+
+/* ABOUT */
+.about-img-wrap{position:relative}
+.about-img-wrap img{border-radius:var(--r);box-shadow:0 20px 60px var(--shadow)}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--navy-d);padding:1.25rem 1.5rem;border-radius:var(--r);box-shadow:0 8px 24px rgba(201,168,76,.4);text-align:center}
+.about-badge .num{font-size:2rem;font-weight:900;line-height:1}
+.about-badge .lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+
+/* RESPONSIVE */
+@media(max-width:991px){
+  .hero{height:80vh}.process-wrap{flex-wrap:wrap}
+  .process-wrap::before{display:none}
+  .about-badge{right:0;bottom:0}
+  .mega-menu{padding:1.5rem}
+}
+@media(max-width:767px){.section{padding:4rem 0}.stats-strip .col{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}}
+@media(max-width:575px){.hero h1{font-size:2.2rem}}
+</style>
+</head>
+<body>
+
+<!-- Preview nav -->
+<div class="pnav">
+  <span class="pnav-label">Pages:</span>
+  <button class="pnav-btn active" onclick="showPage('home',this)">Home</button>
+  <button class="pnav-btn" onclick="showPage('about',this)">About</button>
+  <button class="pnav-btn" onclick="showPage('services',this)">Services</button>
+  <button class="pnav-btn" onclick="showPage('gallery',this)">Gallery</button>
+  <button class="pnav-btn" onclick="showPage('contact',this)">Contact</button>
+</div>
+
+<!-- ═══ NAVBAR with MEGA MENU ═══ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container position-relative">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#" onclick="showPage('home',null)">
+      <img src="images/Logo.png" alt="WIMVA" onerror="this.style.display='none'">
+      <div class="brand-text">WIMVA PROJECTS<span>(PTY) LTD</span></div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#" onclick="showPage('home',null)">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about',null)">About</a></li>
+
+        <!-- SERVICES MEGA MENU TRIGGER -->
+        <li class="nav-item dropdown" id="svcNavItem">
+          <a class="nav-link dropdown-toggle" href="#" onclick="toggleMega(event)">Services</a>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('gallery',null)">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact',null)">Contact</a></li>
+      </ul>
+      <a href="tel:+27656499256" class="btn-gold ms-3" style="padding:.5rem 1.25rem;font-size:.75rem"><i class="bi bi-telephone-fill"></i> 065 649 9256</a>
+    </div>
+
+    <!-- MEGA MENU PANEL -->
+    <div class="mega-menu" id="megaMenu">
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="mega-menu-header">Our Services</div>
+          <div class="row g-2">
+
+            <div class="col-md-6">
+              <div class="mega-item" onclick="goService('s1')">
+                <div class="mega-icon"><i class="bi bi-house-door"></i></div>
+                <div>
+                  <div class="mega-item-title">Furniture Manufacturing & Cabinetry</div>
+                  <div class="mega-item-desc">Kitchen units, wardrobes, office furniture & custom built-ins</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mega-item" onclick="goService('s2')">
+                <div class="mega-icon"><i class="bi bi-tools"></i></div>
+                <div>
+                  <div class="mega-item-title">Carpentry & Woodwork</div>
+                  <div class="mega-item-desc">Doors, ceilings, wooden flooring, staircases & shelving</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mega-item" onclick="goService('s3')">
+                <div class="mega-icon"><i class="bi bi-lightning-charge"></i></div>
+                <div>
+                  <div class="mega-item-title">Welding & Metal Fabrication</div>
+                  <div class="mega-item-desc">Security gates, carports, steel structures & balustrades</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mega-item" onclick="goService('s4')">
+                <div class="mega-icon"><i class="bi bi-building-gear"></i></div>
+                <div>
+                  <div class="mega-item-title">Renovations & Property Improvements</div>
+                  <div class="mega-item-desc">Kitchen, bathroom, lounge, exterior & general maintenance</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mega-item" onclick="goService('s5')">
+                <div class="mega-icon"><i class="bi bi-buildings"></i></div>
+                <div>
+                  <div class="mega-item-title">Building & Construction</div>
+                  <div class="mega-item-desc">New homes, extensions, boundary walls & concrete works</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mega-item" onclick="goService('s6')">
+                <div class="mega-icon"><i class="bi bi-window"></i></div>
+                <div>
+                  <div class="mega-item-title">Aluminium Windows, Doors & Glass</div>
+                  <div class="mega-item-desc">Sliding doors, panoramic windows, glass balustrades & patio enclosures</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="mega-cta">
+            <div>
+              <h5>Not Sure What You Need?</h5>
+              <p>Wilfred and the WIMVA team will assess your project and advise the best approach — free of charge.</p>
+            </div>
+            <div>
+              <a href="#" class="mega-cta-btn" onclick="closeMega();showPage('contact',null)"><i class="bi bi-chat-dots-fill me-1"></i> Free Quote</a>
+              <div style="margin-top:.75rem;font-size:.75rem;color:rgba(255,255,255,.6)"><i class="bi bi-telephone me-1"></i> 065 649 9256</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<div id="page-home" class="page-tab active">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image:url('images/steel-wood-floating-staircase-glass-balustrade-double-volume-interior.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('images/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('images/open-riser-mono-stringer-staircase-glass-balustrade-luxury-chandelier.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('images/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('images/marble-staircase-led-strip-lighting-glass-balustrade-premium.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('images/anthracite-aluminium-panoramic-window-5-pane-installed-dark-cladding.jpeg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="reveal">
+      <div class="hero-pill"><i class="bi bi-geo-alt-fill"></i> South Africa's Premier Construction Specialists</div>
+      <h1>Building.<br><em>Creating.</em><br>Transforming.</h1>
+      <p class="hero-desc">From bespoke glass balustrades to precision aluminium systems, custom cabinetry to structural steel — WIMVA Projects delivers exceptional craftsmanship across South Africa.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Manufacturing</span>
+        <span class="hero-tag">Fabrication</span>
+        <span class="hero-tag">Renovations</span>
+        <span class="hero-tag">Construction</span>
+      </div>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#" class="btn-gold" onclick="showPage('contact',null)"><i class="bi bi-chat-dots-fill"></i> Get a Free Quote</a>
+        <a href="#" class="btn-outline-w" onclick="showPage('gallery',null)"><i class="bi bi-images"></i> View Our Work</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll<div class="scroll-dot"></div></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="container-fluid px-0">
+    <div class="row g-0">
+      <div class="col-6 col-md-3"><div class="stat-item reveal"><span class="stat-num" data-count="150">0</span><span class="stat-lbl">Projects Completed</span></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item reveal"><span class="stat-num" data-count="8">0</span><span class="stat-lbl">Years Experience</span></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item reveal"><span class="stat-num" data-count="6">0</span><span class="stat-lbl">Service Areas</span></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item reveal" style="border-right:none"><span class="stat-num">100%</span><span class="stat-lbl">Client Satisfaction</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BUSINESS ACTIVITIES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Our Business Activities</h2>
+      <div class="gold-line mx-auto"></div>
+      <p class="text-muted" style="max-width:580px;margin:0 auto">A South African multi-disciplinary manufacturing, engineering and construction company — designing, fabricating and installing quality solutions for residential, commercial and industrial clients.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg reveal">
+        <div class="activity-card">
+          <div class="activity-icon"><i class="bi bi-house-door"></i></div>
+          <h5>Furniture Manufacturing & Cabinetry</h5>
+          <p>Kitchens, wardrobes, office furniture & custom built-ins</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg reveal">
+        <div class="activity-card">
+          <div class="activity-icon"><i class="bi bi-tools"></i></div>
+          <h5>Carpentry & Woodwork</h5>
+          <p>Custom woodwork, doors, ceilings, flooring & staircases</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg reveal">
+        <div class="activity-card">
+          <div class="activity-icon"><i class="bi bi-lightning-charge"></i></div>
+          <h5>Welding & Metal Fabrication</h5>
+          <p>Security gates, carports, steel structures & balustrades</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg reveal">
+        <div class="activity-card">
+          <div class="activity-icon"><i class="bi bi-building-gear"></i></div>
+          <h5>Renovations & Property Improvements</h5>
+          <p>Kitchen, bathroom, lounge, exterior & general maintenance</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg reveal">
+        <div class="activity-card">
+          <div class="activity-icon"><i class="bi bi-buildings"></i></div>
+          <h5>Building & Construction</h5>
+          <p>New homes, extensions, boundary walls & concrete works</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOME SERVICES CAROUSEL ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal-left">
+        <span class="section-label">Our Products & Services</span>
+        <h2 class="section-title">Precision Craftsmanship Across Every Discipline</h2>
+        <div class="gold-line"></div>
+        <p class="text-muted mb-4">Every project draws on the full breadth of our in-house skills — from fabrication workshop to on-site installation. Browse our six core service areas and click to explore in detail.</p>
+        <div class="hsc-controls">
+          <button class="hsc-btn" id="hscPrev"><i class="bi bi-chevron-left"></i></button>
+          <div class="hsc-dots" id="hscDots"></div>
+          <span class="hsc-counter" id="hscCounter">1 / 6</span>
+          <button class="hsc-btn" id="hscNext"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <div class="home-svc-carousel" id="hscCarousel">
+          <div class="home-svc-track" id="hscTrack">
+
+            <!-- Slide 1 -->
+            <div class="home-svc-slide" onclick="goService('s1')">
+              <img src="images/dark-tread-floating-staircase-understair-storage-cabinets-glass-balustrade.jpeg" alt="Furniture Manufacturing & Cabinetry">
+              <div class="home-svc-overlay"></div>
+              <div class="home-svc-content">
+                <div class="home-svc-num">Service 01 · Click to explore</div>
+                <h3>Furniture Manufacturing & Cabinetry</h3>
+                <p>Bespoke kitchen units, wardrobes, TV stands, office furniture and custom reception counters crafted in our workshop.</p>
+                <div class="home-svc-tags">
+                  <span class="home-svc-tag">Kitchen Cupboards</span>
+                  <span class="home-svc-tag">Wardrobes</span>
+                  <span class="home-svc-tag">Office Furniture</span>
+                  <span class="home-svc-tag">Custom Storage</span>
+                </div>
+                <span class="home-svc-cta"><i class="bi bi-arrow-right"></i> View Full Service</span>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="home-svc-slide" onclick="goService('s2')">
+              <img src="images/dark-wood-staircase-glass-balustrade-stone-cladded-wall-modern.jpeg" alt="Carpentry & Woodwork">
+              <div class="home-svc-overlay"></div>
+              <div class="home-svc-content">
+                <div class="home-svc-num">Service 02 · Click to explore</div>
+                <h3>Carpentry & Woodwork</h3>
+                <p>From door installation to wooden staircases, bespoke shelving and wooden flooring — quality carpentry finished to spec.</p>
+                <div class="home-svc-tags">
+                  <span class="home-svc-tag">Doors & Frames</span>
+                  <span class="home-svc-tag">Wooden Flooring</span>
+                  <span class="home-svc-tag">Staircases</span>
+                  <span class="home-svc-tag">Ceilings</span>
+                </div>
+                <span class="home-svc-cta"><i class="bi bi-arrow-right"></i> View Full Service</span>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="home-svc-slide" onclick="goService('s3')">
+              <img src="images/welder-installing-stainless-steel-balustrade-railing-sparks-indoor.jpeg" alt="Welding & Metal Fabrication">
+              <div class="home-svc-overlay"></div>
+              <div class="home-svc-content">
+                <div class="home-svc-num">Service 03 · Click to explore</div>
+                <h3>Welding & Metal Fabrication</h3>
+                <p>Structural steel, security gates, carports, pergolas and bespoke metalwork — all sand-blasted, primed and powder-coated.</p>
+                <div class="home-svc-tags">
+                  <span class="home-svc-tag">Security Gates</span>
+                  <span class="home-svc-tag">Carports</span>
+                  <span class="home-svc-tag">Balustrades</span>
+                  <span class="home-svc-tag">Steel Structures</span>
+                </div>
+                <span class="home-svc-cta"><i class="bi bi-arrow-right"></i> View Full Service</span>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="home-svc-slide" onclick="goService('s4')">
+              <img src="images/exposed-steel-beam-ceiling-industrial-interior-pendant-lights.jpeg" alt="Renovations & Property Improvements">
+              <div class="home-svc-overlay"></div>
+              <div class="home-svc-content">
+                <div class="home-svc-num">Service 04 · Click to explore</div>
+                <h3>Renovations & Property Improvements</h3>
+                <p>Full-room renovations from kitchen remodels to exterior facelifts — tiling, plastering, painting and structural upgrades.</p>
+                <div class="home-svc-tags">
+                  <span class="home-svc-tag">Kitchen Renos</span>
+                  <span class="home-svc-tag">Bathroom Upgrades</span>
+                  <span class="home-svc-tag">Tiling & Painting</span>
+                  <span class="home-svc-tag">Waterproofing</span>
+                </div>
+                <span class="home-svc-cta"><i class="bi bi-arrow-right"></i> View Full Service</span>
+              </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="home-svc-slide" onclick="goService('s5')">
+              <img src="images/staircase-formwork-timber-steel-mono-stringer-under-construction-exterior.jpeg" alt="Building & Construction">
+              <div class="home-svc-overlay"></div>
+              <div class="home-svc-content">
+                <div class="home-svc-num">Service 05 · Click to explore</div>
+                <h3>Building & Construction</h3>
+                <p>New house construction, extensions, garages, boundary walls, site preparation and concrete works managed end-to-end.</p>
+                <div class="home-svc-tags">
+                  <span class="home-svc-tag">New Houses</span>
+                  <span class="home-svc-tag">Extensions</span>
+                  <span class="home-svc-tag">Boundary Walls</span>
+                  <span class="home-svc-tag">Foundations</span>
+                </div>
+                <span class="home-svc-cta"><i class="bi bi-arrow-right"></i> View Full Service</span>
+              </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="home-svc-slide" onclick="goService('s6')">
+              <img src="images/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa.jpeg" alt="Aluminium Windows, Doors & Glass">
+              <div class="home-svc-overlay"></div>
+              <div class="home-svc-content">
+                <div class="home-svc-num">Specialisation · Click to explore</div>
+                <h3>Aluminium Windows, Doors & Glass</h3>
+                <p>Sliding doors, panoramic windows, glass balustrades, patio enclosures and frameless pool fencing — precision-fitted.</p>
+                <div class="home-svc-tags">
+                  <span class="home-svc-tag">Sliding Doors</span>
+                  <span class="home-svc-tag">Panoramic Windows</span>
+                  <span class="home-svc-tag">Glass Balustrades</span>
+                  <span class="home-svc-tag">Patio Enclosures</span>
+                </div>
+                <span class="home-svc-cta"><i class="bi bi-arrow-right"></i> View Full Service</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">How We Work</span>
+      <h2 class="section-title">Our Process</h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="process-wrap reveal">
+      <div class="process-step"><div class="step-num">1</div><h4>Discover</h4><p>Site visit, briefing and understanding your vision and constraints.</p></div>
+      <div class="process-step"><div class="step-num">2</div><h4>Specify</h4><p>Detailed drawings, material selection and transparent fixed quotation.</p></div>
+      <div class="process-step"><div class="step-num">3</div><h4>Fabricate</h4><p>Precision production in our workshop with quality checks at every step.</p></div>
+      <div class="process-step"><div class="step-num">4</div><h4>Install</h4><p>Professional on-site installation, cleanup and your final sign-off.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY WIMVA -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal-left">
+        <span class="section-label" style="color:var(--gold)">Why Choose Us</span>
+        <h2 class="section-title" style="color:#fff">Built on Quality. Delivered with Integrity.</h2>
+        <div class="gold-line"></div>
+        <p style="color:rgba(255,255,255,.8);line-height:1.8">WIMVA Projects is a trusted name across Gauteng for one reason: we do what we say. Every quote is fixed, every installation is inspected, and every client receives the same standard of finish — whether the job is a small repair or a full property renovation.</p>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <div class="value-wrap">
+          <div class="value-card"><div class="value-icon"><i class="bi bi-award"></i></div><h5>Quality Workmanship</h5><p>Durable, functional and professionally finished solutions built to last.</p></div>
+          <div class="value-card"><div class="value-icon"><i class="bi bi-people"></i></div><h5>Experienced Team</h5><p>Skilled teams across manufacturing, engineering and construction disciplines.</p></div>
+          <div class="value-card"><div class="value-icon"><i class="bi bi-patch-check"></i></div><h5>Custom Solutions</h5><p>Tailored to your design, space and project requirements — every time.</p></div>
+          <div class="value-card"><div class="value-icon"><i class="bi bi-clock-history"></i></div><h5>Reliable Delivery</h5><p>On-time, safe and cost-effective project execution you can count on.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 reveal">
+      <div>
+        <span class="section-label">Our Portfolio</span>
+        <h2 class="section-title mb-0">Recent Work</h2>
+      </div>
+      <a href="#" onclick="showPage('gallery',null)" class="btn-gold" style="padding:.6rem 1.5rem;font-size:.78rem">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="images/steel-wood-floating-staircase-glass-balustrade-double-volume-interior.jpeg" alt="Floating staircase"><div class="gallery-overlay">Steel & Wood Floating Staircase</div></div>
+      <div class="gallery-item reveal"><img src="images/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa.jpeg" alt="Patio enclosure"><div class="gallery-overlay">Aluminium Glass Patio Enclosure</div></div>
+      <div class="gallery-item reveal"><img src="images/marble-staircase-led-strip-lighting-glass-balustrade-premium.jpeg" alt="Marble staircase"><div class="gallery-overlay">Marble Staircase | LED Strip Lighting</div></div>
+      <div class="gallery-item reveal"><img src="images/black-steel-louvre-carport-pergola-arabic-modern-residential-completed.jpeg" alt="Steel carport"><div class="gallery-overlay">Steel Louvre Carport | Arabic Modern</div></div>
+      <div class="gallery-item reveal"><img src="images/anthracite-aluminium-panoramic-window-5-pane-installed-dark-cladding.jpeg" alt="Panoramic windows"><div class="gallery-overlay">Anthracite Panoramic Window | 5 Pane</div></div>
+      <div class="gallery-item reveal"><img src="images/open-riser-mono-stringer-staircase-glass-balustrade-luxury-chandelier.jpeg" alt="Luxury staircase"><div class="gallery-overlay">Open Riser Staircase | Luxury Interior</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+<section class="cta-band">
+  <div class="container text-center reveal">
+    <span class="section-label" style="color:var(--gold)">Start Your Project</span>
+    <h2 style="color:#fff;font-size:clamp(1.8rem,4vw,3rem);margin:1rem 0">Ready to Transform Your Space?</h2>
+    <p style="color:rgba(255,255,255,.75);max-width:520px;margin:0 auto 2.5rem;font-size:1.05rem">Contact Wilfred and the WIMVA team today for a free, no-obligation site visit and quotation.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="#" class="btn-gold" onclick="showPage('contact',null)"><i class="bi bi-chat-dots-fill"></i> Get a Free Quote</a>
+      <a href="tel:+27656499256" class="btn-outline-w"><i class="bi bi-telephone-fill"></i> 065 649 9256</a>
+    </div>
+  </div>
+</section>
+</div><!-- /home -->
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<div id="page-about" class="page-tab">
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="#">Home</a></li><li class="breadcrumb-item active">About</li></ol></nav>
+    <span class="section-label">Our Story</span>
+    <h1>About WIMVA Projects</h1>
+    <p class="lead mt-2" style="color:rgba(255,255,255,.8);max-width:600px">A South African multi-disciplinary company built on quality craftsmanship, honest relationships and a passion for transforming spaces.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal-left">
+        <div class="about-img-wrap">
+          <img src="images/welder-installing-stainless-steel-balustrade-railing-sparks-indoor.jpeg" alt="WIMVA team at work" class="img-fluid" loading="lazy">
+          <div class="about-badge"><div class="num">8+</div><div class="lbl">Years of Excellence</div></div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Building. Creating. Transforming.</h2>
+        <div class="gold-line"></div>
+        <p>WIMVA Projects (Pty) Ltd is a South African multi-disciplinary manufacturing, engineering and construction company. We design, manufacture, install and build quality solutions for residential, commercial and industrial clients across Gauteng and surrounding provinces.</p>
+        <p class="mt-3">Our team brings together expertise across six disciplines — carpentry, metalwork, aluminium systems, glass installations, furniture manufacturing and structural construction — giving our clients a single, reliable partner for every project.</p>
+        <div class="row g-3 mt-4">
+          <div class="col-6"><div style="background:var(--off);border-radius:6px;padding:1.25rem;border-left:3px solid var(--gold)"><div style="font-size:1.6rem;font-weight:800;color:var(--navy)">150+</div><div style="font-size:.8rem;color:var(--muted)">Projects Completed</div></div></div>
+          <div class="col-6"><div style="background:var(--off);border-radius:6px;padding:1.25rem;border-left:3px solid var(--gold)"><div style="font-size:1.6rem;font-weight:800;color:var(--navy)">6</div><div style="font-size:.8rem;color:var(--muted)">Service Areas</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-dark">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Our Values</span>
+      <h2 class="section-title">What We Stand For</h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="value-wrap reveal">
+      <div class="value-card"><div class="value-icon"><i class="bi bi-award"></i></div><h5>Quality Workmanship</h5><p>Durable, functional and professionally finished solutions on every job.</p></div>
+      <div class="value-card"><div class="value-icon"><i class="bi bi-people-fill"></i></div><h5>Experienced Team</h5><p>Skilled teams across manufacturing, engineering and construction.</p></div>
+      <div class="value-card"><div class="value-icon"><i class="bi bi-patch-check-fill"></i></div><h5>Custom Solutions</h5><p>Tailored to your design, space and project requirements.</p></div>
+      <div class="value-card"><div class="value-icon"><i class="bi bi-clock-history"></i></div><h5>Reliable Delivery</h5><p>On-time, safe and cost-effective project execution.</p></div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+<section class="cta-band">
+  <div class="container text-center reveal">
+    <h2 style="color:#fff;margin-bottom:1rem">Work With the WIMVA Team</h2>
+    <p style="color:rgba(255,255,255,.75);max-width:480px;margin:0 auto 2rem">Contact us today for a free site visit and quotation — no obligation.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="#" class="btn-gold" onclick="showPage('contact',null)">Get in Touch</a>
+      <a href="#" onclick="showPage('gallery',null)" class="btn-outline-w">View Our Work</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<div id="page-services" class="page-tab">
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="#">Home</a></li><li class="breadcrumb-item active">Services</li></ol></nav>
+    <span class="section-label">What We Offer</span>
+    <h1>Our Products & Services</h1>
+    <p class="lead mt-2" style="color:rgba(255,255,255,.8);max-width:620px">Six disciplines. One trusted team. End-to-end delivery from design through installation.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal" id="s1">
+        <div class="svc-card">
+          <img class="svc-card-img" src="images/dark-tread-floating-staircase-understair-storage-cabinets-glass-balustrade.jpeg" alt="Furniture Manufacturing">
+          <div class="svc-card-body">
+            <div class="svc-num">Service 01</div>
+            <h5>Furniture Manufacturing & Cabinetry</h5>
+            <ul>
+              <li>Kitchen cupboards and sculleries</li>
+              <li>Built-in and freestanding wardrobes</li>
+              <li>Mirrored and sliding-door wardrobes</li>
+              <li>TV stands and entertainment units</li>
+              <li>Office furniture, filing cabinets, reception counters</li>
+              <li>Custom furniture — dining tables, coffee tables, storage</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" id="s2">
+        <div class="svc-card">
+          <img class="svc-card-img" src="images/dark-wood-staircase-glass-balustrade-stone-cladded-wall-modern.jpeg" alt="Carpentry & Woodwork">
+          <div class="svc-card-body">
+            <div class="svc-num">Service 02</div>
+            <h5>Carpentry & Woodwork</h5>
+            <ul>
+              <li>Custom woodwork and furniture</li>
+              <li>Door and door-frame installation</li>
+              <li>Ceilings and repairs</li>
+              <li>Skirting boards and architraves</li>
+              <li>Shelving and storage solutions</li>
+              <li>Wooden flooring installation</li>
+              <li>Staircases and wooden handrails</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" id="s3">
+        <div class="svc-card">
+          <img class="svc-card-img" src="images/welder-installing-stainless-steel-balustrade-railing-sparks-indoor.jpeg" alt="Welding & Metal Fabrication">
+          <div class="svc-card-body">
+            <div class="svc-num">Service 03</div>
+            <h5>Welding & Metal Fabrication</h5>
+            <ul>
+              <li>Security gates and burglar bars</li>
+              <li>Security doors and window protection</li>
+              <li>Carports and steel roof structures</li>
+              <li>Staircases and balustrades</li>
+              <li>Steel frames and support structures</li>
+              <li>Custom metal products — tables, benches, shelving</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" id="s4">
+        <div class="svc-card">
+          <img class="svc-card-img" src="images/exposed-steel-beam-ceiling-industrial-interior-pendant-lights.jpeg" alt="Renovations">
+          <div class="svc-card-body">
+            <div class="svc-num">Service 04</div>
+            <h5>Renovations & Property Improvements</h5>
+            <ul>
+              <li>Kitchen, bathroom and bedroom renovations</li>
+              <li>Lounge and office upgrades</li>
+              <li>Tiling, flooring and painting</li>
+              <li>Ceilings, drywall and partitioning</li>
+              <li>Plastering and waterproofing</li>
+              <li>Exterior improvements — paving, roof repairs, carports</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" id="s5">
+        <div class="svc-card">
+          <img class="svc-card-img" src="images/staircase-formwork-timber-steel-mono-stringer-under-construction-exterior.jpeg" alt="Building & Construction">
+          <div class="svc-card-body">
+            <div class="svc-num">Service 05</div>
+            <h5>Building & Construction</h5>
+            <ul>
+              <li>New house construction — single and double storey</li>
+              <li>Extensions and additions</li>
+              <li>Garages and outbuildings</li>
+              <li>Boundary walls</li>
+              <li>Site preparation and foundations</li>
+              <li>Bricklaying, blockwork and roofing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" id="s6">
+        <div class="svc-card">
+          <img class="svc-card-img" src="images/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa.jpeg" alt="Aluminium & Glass">
+          <div class="svc-card-body">
+            <div class="svc-num">Specialisation</div>
+            <h5>Aluminium Windows, Doors & Glass</h5>
+            <ul>
+              <li>Sliding, stacking and pivot doors</li>
+              <li>Casement, awning and louvre windows</li>
+              <li>Frameless glass balustrades & pool fencing</li>
+              <li>Glass staircases and balustrade systems</li>
+              <li>Glass skylights and roof windows</li>
+              <li>Patio enclosures and canopies</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 reveal">
+      <a href="#" onclick="showPage('contact',null)" class="btn-gold btn-lg"><i class="bi bi-chat-dots-fill"></i> Request a Quote for Any Service</a>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+<section class="cta-band">
+  <div class="container text-center reveal">
+    <h2 style="color:#fff;margin-bottom:1rem">Not Sure Which Service You Need?</h2>
+    <p style="color:rgba(255,255,255,.75);margin-bottom:2rem">Get in touch — Wilfred and the team will assess your project and advise the best approach.</p>
+    <a href="#" onclick="showPage('contact',null)" class="btn-gold">Talk to Us</a>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ GALLERY ═══════════════════ -->
+<div id="page-gallery" class="page-tab">
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="#">Home</a></li><li class="breadcrumb-item active">Gallery</li></ol></nav>
+    <span class="section-label">Our Portfolio</span>
+    <h1>Project Gallery</h1>
+    <p class="lead mt-2" style="color:rgba(255,255,255,.8)">Every image is a completed WIMVA project.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="gallery-filter-wrap mb-4">
+      <button class="gf-btn active" data-cat="all">All Projects</button>
+      <button class="gf-btn" data-cat="balustrade">Glass & Balustrades</button>
+      <button class="gf-btn" data-cat="aluminium">Aluminium</button>
+      <button class="gf-btn" data-cat="steel">Steel & Metalwork</button>
+      <button class="gf-btn" data-cat="staircase">Staircases</button>
+      <button class="gf-btn" data-cat="renovation">Renovations</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-cat="staircase"><img src="images/steel-wood-floating-staircase-glass-balustrade-double-volume-interior.jpeg" alt="Floating staircase" loading="lazy"><div class="gallery-overlay">Steel & Wood Floating Staircase</div></div>
+      <div class="gallery-item" data-cat="balustrade"><img src="images/marble-staircase-led-strip-lighting-glass-balustrade-premium.jpeg" alt="Marble staircase" loading="lazy"><div class="gallery-overlay">Marble Staircase | LED Strip Lighting</div></div>
+      <div class="gallery-item" data-cat="aluminium"><img src="images/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa.jpeg" alt="Patio enclosure" loading="lazy"><div class="gallery-overlay">Aluminium Glass Patio Enclosure</div></div>
+      <div class="gallery-item" data-cat="staircase"><img src="images/open-riser-mono-stringer-staircase-glass-balustrade-luxury-chandelier.jpeg" alt="Luxury staircase" loading="lazy"><div class="gallery-overlay">Open Riser Staircase | Luxury Interior</div></div>
+      <div class="gallery-item" data-cat="aluminium"><img src="images/anthracite-aluminium-panoramic-window-5-pane-installed-dark-cladding.jpeg" alt="Panoramic windows" loading="lazy"><div class="gallery-overlay">Anthracite Panoramic Window | 5 Pane</div></div>
+      <div class="gallery-item" data-cat="steel"><img src="images/black-steel-louvre-carport-pergola-arabic-modern-residential-completed.jpeg" alt="Steel carport" loading="lazy"><div class="gallery-overlay">Steel Louvre Carport | Arabic Modern</div></div>
+      <div class="gallery-item" data-cat="balustrade"><img src="images/glass-balustrade-installation-marble-stone-steps-double-volume.jpeg" alt="Glass balustrade" loading="lazy"><div class="gallery-overlay">Glass Balustrade | Marble Stone Steps</div></div>
+      <div class="gallery-item" data-cat="aluminium"><img src="images/aluminium-folding-stacking-doors-installed-residential.jpeg" alt="Stacking doors" loading="lazy"><div class="gallery-overlay">Aluminium Folding Stacking Doors</div></div>
+      <div class="gallery-item" data-cat="staircase"><img src="images/dark-wood-staircase-glass-balustrade-stone-cladded-wall-modern.jpeg" alt="Dark wood staircase" loading="lazy"><div class="gallery-overlay">Dark Wood Staircase | Stone Wall</div></div>
+      <div class="gallery-item" data-cat="steel"><img src="images/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb.jpeg" alt="Steel carport" loading="lazy"><div class="gallery-overlay">Steel Carport | Solar Panels</div></div>
+      <div class="gallery-item" data-cat="balustrade"><img src="images/frameless-glass-balustrade-topdown-pool-view-upper-landing.jpeg" alt="Pool balustrade" loading="lazy"><div class="gallery-overlay">Frameless Glass Balustrade | Pool View</div></div>
+      <div class="gallery-item" data-cat="aluminium"><img src="images/anthracite-aluminium-pivot-door-geometric-glass-panels-wimva.jpeg" alt="Pivot door" loading="lazy"><div class="gallery-overlay">Anthracite Aluminium Pivot Door</div></div>
+      <div class="gallery-item" data-cat="staircase"><img src="images/white-floating-staircase-glass-balustrade-chrome-handrail-luxury.jpeg" alt="White floating staircase" loading="lazy"><div class="gallery-overlay">White Floating Staircase | Chrome Rails</div></div>
+      <div class="gallery-item" data-cat="steel"><img src="images/steel-laser-cut-geometric-gate-pergola-under-construction-arabic-villa.jpeg" alt="Laser cut gate" loading="lazy"><div class="gallery-overlay">Laser Cut Geometric Gate | Arabic Villa</div></div>
+      <div class="gallery-item" data-cat="renovation"><img src="images/exposed-steel-beam-ceiling-industrial-interior-pendant-lights.jpeg" alt="Industrial interior" loading="lazy"><div class="gallery-overlay">Industrial Interior | Steel Beam Ceiling</div></div>
+      <div class="gallery-item" data-cat="renovation"><img src="images/exterior-water-feature-stone-wall-glass-basin-residential.jpeg" alt="Water feature" loading="lazy"><div class="gallery-overlay">Exterior Water Feature | Stone Wall</div></div>
+      <div class="gallery-item" data-cat="aluminium"><img src="images/white-aluminium-window-3-pane-residential-sandstone-brick-installed.jpeg" alt="White window" loading="lazy"><div class="gallery-overlay">White Aluminium Window | 3 Pane</div></div>
+      <div class="gallery-item" data-cat="balustrade"><img src="images/stainless-steel-horizontal-bar-balustrade-straight-staircase-cream-tiles.jpeg" alt="Stainless balustrade" loading="lazy"><div class="gallery-overlay">Stainless Steel Horizontal Bar Balustrade</div></div>
+      <div class="gallery-item" data-cat="steel"><img src="images/charcoal-steel-louvre-cladding-panel-3x4-grid-residential-yard.jpeg" alt="Steel louvre panels" loading="lazy"><div class="gallery-overlay">Charcoal Steel Louvre Cladding Panel</div></div>
+      <div class="gallery-item" data-cat="staircase"><img src="images/spiral-staircase-steel-mesh-top-view.jpeg" alt="Spiral staircase" loading="lazy"><div class="gallery-overlay">Spiral Staircase | Steel Mesh</div></div>
+      <div class="gallery-item" data-cat="aluminium"><img src="images/anthracite-aluminium-glass-patio-enclosure-lean-to-under-construction-sa.jpeg" alt="Patio under construction" loading="lazy"><div class="gallery-overlay">Patio Enclosure Under Construction</div></div>
+      <div class="gallery-item" data-cat="renovation"><img src="images/rooftop-glass-skylight-ridge-installation-worker-on-roof.jpeg" alt="Skylight" loading="lazy"><div class="gallery-overlay">Rooftop Glass Skylight Installation</div></div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+<section class="cta-band">
+  <div class="container text-center reveal">
+    <h2 style="color:#fff;margin-bottom:1rem">Like What You See?</h2>
+    <p style="color:rgba(255,255,255,.75);margin-bottom:2rem">Get in touch for a free site visit and quotation.</p>
+    <a href="#" onclick="showPage('contact',null)" class="btn-gold">Request a Quote</a>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<div id="page-contact" class="page-tab">
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="#">Home</a></li><li class="breadcrumb-item active">Contact</li></ol></nav>
+    <span class="section-label">Get In Touch</span>
+    <h1>Contact WIMVA Projects</h1>
+    <p class="lead mt-2" style="color:rgba(255,255,255,.8);max-width:580px">Request a free site visit and quotation — no obligation, no pressure.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7 reveal-left">
+        <div class="contact-form-wrap">
+          <h3 style="color:var(--navy);margin-bottom:.5rem">Send a Message</h3>
+          <p class="text-muted mb-4" style="font-size:.88rem">We respond within one business day.</p>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">First Name *</label><input type="text" class="form-control" placeholder="Thabo"></div>
+            <div class="col-md-6"><label class="form-label">Last Name *</label><input type="text" class="form-control" placeholder="Nkosi"></div>
+            <div class="col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" placeholder="thabo@email.com"></div>
+            <div class="col-md-6"><label class="form-label">Phone</label><input type="tel" class="form-control" placeholder="082 000 0000"></div>
+            <div class="col-12"><label class="form-label">Service Required</label>
+              <select class="form-select">
+                <option value="">— Select a service —</option>
+                <option>Furniture Manufacturing & Cabinetry</option>
+                <option>Carpentry & Woodwork</option>
+                <option>Welding & Metal Fabrication</option>
+                <option>Renovations & Property Improvements</option>
+                <option>Building & Construction</option>
+                <option>Aluminium Windows, Doors & Glass</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="col-12"><label class="form-label">Your Message *</label><textarea class="form-control" rows="5" placeholder="Describe your project — what you need, your location, and any relevant dimensions or details…"></textarea></div>
+            <div class="col-12"><button type="button" class="btn-gold w-100" style="justify-content:center"><i class="bi bi-send-fill"></i> Send Message</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 reveal-right">
+        <div class="contact-info-wrap">
+          <h3>Contact Details</h3>
+          <div class="c-item"><div class="c-icon"><i class="bi bi-person-fill"></i></div><div><strong>Contact Person</strong><p>Wilfred (Director)</p></div></div>
+          <div class="c-item"><div class="c-icon"><i class="bi bi-telephone-fill"></i></div><div><strong>Phone / WhatsApp</strong><p>065 649 9256</p></div></div>
+          <div class="c-item"><div class="c-icon"><i class="bi bi-envelope-fill"></i></div><div><strong>Email</strong><p>wimvaprojects@gmail.com</p></div></div>
+          <div class="c-item"><div class="c-icon"><i class="bi bi-geo-alt-fill"></i></div><div><strong>Service Area</strong><p>Gauteng & surrounding provinces</p></div></div>
+          <div class="c-item"><div class="c-icon"><i class="bi bi-clock-fill"></i></div><div><strong>Office Hours</strong><p>Mon – Fri: 7:00 – 17:00<br>Sat: 8:00 – 13:00</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+<section class="cta-band">
+  <div class="container text-center reveal">
+    <h2 style="color:#fff;margin-bottom:1rem">We'd Love to Work with You</h2>
+    <p style="color:rgba(255,255,255,.75);margin-bottom:2rem">Call us or send a message — we respond within one business day.</p>
+    <a href="tel:+27656499256" class="btn-gold"><i class="bi bi-telephone-fill"></i> 065 649 9256</a>
+  </div>
+</section>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 footer-brand">
+        <div class="brand-name">WIMVA <span>Projects</span></div>
+        <p>A South African multi-disciplinary manufacturing, engineering and construction company — Building, Creating & Transforming spaces since 2016.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#" onclick="showPage('home',null)">Home</a></li>
+          <li><a href="#" onclick="showPage('about',null)">About Us</a></li>
+          <li><a href="#" onclick="showPage('gallery',null)">Gallery</a></li>
+          <li><a href="#" onclick="showPage('contact',null)">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Services</h6>
+        <ul>
+          <li><a href="#" onclick="goService('s1')">Furniture & Cabinetry</a></li>
+          <li><a href="#" onclick="goService('s2')">Carpentry & Woodwork</a></li>
+          <li><a href="#" onclick="goService('s3')">Welding & Metal Fab</a></li>
+          <li><a href="#" onclick="goService('s4')">Renovations</a></li>
+          <li><a href="#" onclick="goService('s5')">Building & Construction</a></li>
+          <li><a href="#" onclick="goService('s6')">Aluminium & Glass</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6>Contact</h6>
+        <ul>
+          <li style="color:rgba(255,255,255,.65);font-size:.85rem;margin-bottom:.4rem"><i class="bi bi-telephone me-2" style="color:var(--gold)"></i>065 649 9256</li>
+          <li style="color:rgba(255,255,255,.65);font-size:.85rem;margin-bottom:.4rem"><i class="bi bi-envelope me-2" style="color:var(--gold)"></i>wimvaprojects@gmail.com</li>
+          <li style="color:rgba(255,255,255,.65);font-size:.85rem"><i class="bi bi-geo-alt me-2" style="color:var(--gold)"></i>Gauteng, South Africa</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 WIMVA Projects (Pty) Ltd. All rights reserved.</div>
+      <div>Crafted with <span>♥</span> in South Africa</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ═══ PAGE SWITCHER ═══ */
+function showPage(id,btn){
+  document.querySelectorAll('.page-tab').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn){document.querySelectorAll('.pnav-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initReveal,100);
+  closeMega();
+}
+
+/* ═══ GO TO SERVICE ═══ */
+function goService(anchor){
+  showPage('services',null);
+  setTimeout(()=>{
+    var el=document.getElementById(anchor);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+  },200);
+  // update pnav
+  document.querySelectorAll('.pnav-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.trim()==='Services');
+  });
+}
+
+/* ═══ MEGA MENU ═══ */
+var megaOpen=false;
+function toggleMega(e){
+  e.preventDefault();
+  e.stopPropagation();
+  megaOpen=!megaOpen;
+  document.getElementById('megaMenu').classList.toggle('show',megaOpen);
+}
+function closeMega(){
+  megaOpen=false;
+  document.getElementById('megaMenu').classList.remove('show');
+}
+document.addEventListener('click',function(e){
+  var menu=document.getElementById('megaMenu');
+  var trigger=document.getElementById('svcNavItem');
+  if(!trigger.contains(e.target)&&!menu.contains(e.target)){closeMega();}
+});
+
+/* ═══ HERO SLIDESHOW ═══ */
+(function(){
+  var slides=document.querySelectorAll('.hero-slide'),idx=0;
+  function next(){slides[idx].classList.remove('active');idx=(idx+1)%slides.length;slides[idx].classList.add('active');}
+  setInterval(next,5000);
+})();
+
+/* ═══ HOME SERVICES CAROUSEL ═══ */
+(function(){
+  var track=document.getElementById('hscTrack');
+  var dotsWrap=document.getElementById('hscDots');
+  var counter=document.getElementById('hscCounter');
+  var n=6,cur=0,timer;
+  // build dots
+  for(var i=0;i<n;i++){
+    var d=document.createElement('button');
+    d.className='hsc-dot'+(i===0?' active':'');
+    d.setAttribute('data-i',i);
+    d.addEventListener('click',(function(idx){return function(){go(idx);resetTimer();}})(i));
+    dotsWrap.appendChild(d);
+  }
+  function go(idx){
+    cur=idx;
+    track.style.transform='translateX(-'+(cur*100)+'%)';
+    dotsWrap.querySelectorAll('.hsc-dot').forEach(function(d,i){d.classList.toggle('active',i===cur);});
+    counter.textContent=(cur+1)+' / '+n;
+  }
+  function resetTimer(){clearInterval(timer);timer=setInterval(function(){go((cur+1)%n);},5000);}
+  document.getElementById('hscPrev').addEventListener('click',function(){go((cur-1+n)%n);resetTimer();});
+  document.getElementById('hscNext').addEventListener('click',function(){go((cur+1)%n);resetTimer();});
+  resetTimer();
+})();
+
+/* ═══ SCROLL REVEAL ═══ */
+function initReveal(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function(el){obs.observe(el);});
+}
+initReveal();
+
+/* ═══ STAT COUNTERS ═══ */
+(function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting&&!e.target.dataset.done){
+        e.target.dataset.done=1;
+        e.target.classList.add('visible');
+        var num=e.target.querySelector('[data-count]');
+        if(num){
+          var target=+num.getAttribute('data-count'),cur=0;
+          var step=Math.ceil(target/40);
+          var t=setInterval(function(){
+            cur=Math.min(cur+step,target);
+            num.textContent=cur+(target>=100?'+':'');
+            if(cur>=target)clearInterval(t);
+          },40);
+        }
+      }
+    });
+  },{threshold:.4});
+  document.querySelectorAll('.stat-item').forEach(function(el){obs.observe(el);});
+})();
+
+/* ═══ GALLERY FILTER ═══ */
+document.querySelectorAll('.gf-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.gf-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var f=btn.getAttribute('data-cat');
+    document.querySelectorAll('#galleryGrid .gallery-item').forEach(function(item){
+      item.style.display=(f==='all'||item.getAttribute('data-cat')===f)?'block':'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

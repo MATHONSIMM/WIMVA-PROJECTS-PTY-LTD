@@ -1,0 +1,385 @@
+@{
+    ViewData["Title"] = "Shop";
+    ViewData["Description"] = "WIMVA Projects Online Store — Quality furniture, home essentials, appliances and display solutions. Shop smart, live better.";
+}
+
+<!-- ══ SHOP HERO BANNER ══════════════════════════════════════ -->
+<section class="shop-hero">
+  <div class="shop-hero-inner">
+    <div class="shop-hero-text">
+      <span class="shop-hero-label">WIMVA PROJECTS</span>
+      <h1>ONLINE <em>STORE</em></h1>
+      <p>Quality Furniture &amp; Home Essentials<br>— Shop Smart, Live Better</p>
+      <a href="#shop-products" class="shop-hero-btn">Shop Now <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="shop-hero-img">
+      <img src="/images/shop/hero-bedroom.jpg" alt="WIMVA Furniture Collection" />
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATEGORY NAV ══════════════════════════════════════════ -->
+<section class="shop-categories">
+  <div class="container">
+    <div class="category-grid">
+      <a href="#shop-products" class="cat-card" data-filter="beds">
+        <div class="cat-img"><img src="/images/shop/king-bed.jpg" alt="Beds" /></div>
+        <span>Beds &amp; Headboards</span>
+      </a>
+      <a href="#shop-products" class="cat-card" data-filter="bedside">
+        <div class="cat-img"><img src="/images/shop/bedside-table.jpg" alt="Bedside" /></div>
+        <span>Side Beds &amp; Pedestals</span>
+      </a>
+      <a href="#shop-products" class="cat-card" data-filter="wardrobes">
+        <div class="cat-img"><img src="/images/shop/wardrobe.jpg" alt="Wardrobes" /></div>
+        <span>Wardrobes &amp; Storage</span>
+      </a>
+      <a href="#shop-products" class="cat-card" data-filter="displays">
+        <div class="cat-img"><img src="/images/shop/display-stand.jpg" alt="Display Stands" /></div>
+        <span>Price Stands &amp; Display Units</span>
+      </a>
+      <a href="#shop-products" class="cat-card" data-filter="appliances">
+        <div class="cat-img"><img src="/images/shop/steamer.jpg" alt="Appliances" /></div>
+        <span>Steamers &amp; Appliances</span>
+      </a>
+      <a href="#shop-products" class="cat-card" data-filter="accessories">
+        <div class="cat-img"><img src="/images/shop/accent-chair.jpg" alt="Accessories" /></div>
+        <span>Furniture Accessories</span>
+      </a>
+      <a href="#shop-products" class="cat-card" data-filter="essentials">
+        <div class="cat-img"><img src="/images/shop/tv-stand.jpg" alt="Home Essentials" /></div>
+        <span>Home Essentials</span>
+      </a>
+      <a href="#shop-products" class="cat-card" data-filter="renovations">
+        <div class="cat-img"><img src="/images/building-construction.jpg" alt="Renovations" /></div>
+        <span>Renovations &amp; Property Improvements</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS GRID ═════════════════════════════════════════ -->
+<section class="shop-products-section section" id="shop-products">
+  <div class="container">
+    <div class="shop-products-header">
+      <h2 class="section-title">Our <em>Products</em></h2>
+      <a href="#shop-products" class="view-all-link">View All Products <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="shop-filter-bar">
+      <button class="shop-filter active" data-cat="all">All</button>
+      <button class="shop-filter" data-cat="beds">Beds &amp; Headboards</button>
+      <button class="shop-filter" data-cat="bedside">Side Beds</button>
+      <button class="shop-filter" data-cat="wardrobes">Wardrobes</button>
+      <button class="shop-filter" data-cat="displays">Display Stands</button>
+      <button class="shop-filter" data-cat="appliances">Appliances</button>
+      <button class="shop-filter" data-cat="accessories">Accessories</button>
+      <button class="shop-filter" data-cat="essentials">Home Essentials</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+
+      <!-- Product 1 -->
+      <div class="product-card reveal" data-cat="beds">
+        <div class="product-img-wrap">
+          <img src="/images/shop/headboard.jpg" alt="Modern Upholstered Headboard" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <span class="product-badge">Popular</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Beds &amp; Headboards</div>
+          <h3 class="product-title">Modern Upholstered Headboard</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="review-count">(24)</span>
+          </div>
+          <div class="product-price">R3,499.00</div>
+          <a href="/Home/Contact?product=Modern+Upholstered+Headboard" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card reveal" data-cat="bedside">
+        <div class="product-img-wrap">
+          <img src="/images/shop/bedside-table.jpg" alt="2 Drawer Bedside Table" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Side Beds &amp; Pedestals</div>
+          <h3 class="product-title">2 Drawer Bedside Table</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(18)</span>
+          </div>
+          <div class="product-price">R1,299.00</div>
+          <a href="/Home/Contact?product=2+Drawer+Bedside+Table" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card reveal" data-cat="wardrobes">
+        <div class="product-img-wrap">
+          <img src="/images/shop/wardrobe.jpg" alt="3 Door Wardrobe" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <span class="product-badge">Best Seller</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Wardrobes &amp; Storage</div>
+          <h3 class="product-title">3 Door Wardrobe</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="review-count">(31)</span>
+          </div>
+          <div class="product-price">R4,999.00</div>
+          <a href="/Home/Contact?product=3+Door+Wardrobe" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card reveal" data-cat="displays">
+        <div class="product-img-wrap">
+          <img src="/images/shop/display-stand.jpg" alt="Adjustable Price Stand" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Price Stands &amp; Display Units</div>
+          <h3 class="product-title">Adjustable Price Stand</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(12)</span>
+          </div>
+          <div class="product-price">R899.00</div>
+          <a href="/Home/Contact?product=Adjustable+Price+Stand" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card reveal" data-cat="appliances">
+        <div class="product-img-wrap">
+          <img src="/images/shop/steamer.jpg" alt="Garment Steamer" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <span class="product-badge">New</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Steamers &amp; Appliances</div>
+          <h3 class="product-title">Garment Steamer</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(20)</span>
+          </div>
+          <div class="product-price">R1,999.00</div>
+          <a href="/Home/Contact?product=Garment+Steamer" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card reveal" data-cat="accessories">
+        <div class="product-img-wrap">
+          <img src="/images/shop/accent-chair.jpg" alt="Modern Accent Chair" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Furniture Accessories</div>
+          <h3 class="product-title">Modern Accent Chair</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(16)</span>
+          </div>
+          <div class="product-price">R1,499.00</div>
+          <a href="/Home/Contact?product=Modern+Accent+Chair" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card reveal" data-cat="beds">
+        <div class="product-img-wrap">
+          <img src="/images/shop/king-bed.jpg" alt="King Size Bed Frame" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <span class="product-badge">Premium</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Beds &amp; Headboards</div>
+          <h3 class="product-title">King Size Bed Frame</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="review-count">(8)</span>
+          </div>
+          <div class="product-price">R6,999.00</div>
+          <a href="/Home/Contact?product=King+Size+Bed+Frame" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card reveal" data-cat="beds">
+        <div class="product-img-wrap">
+          <img src="/images/shop/queen-bed.jpg" alt="Queen Headboard Set" class="product-img" onerror="this.src='/images/shop/headboard.jpg'" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Beds &amp; Headboards</div>
+          <h3 class="product-title">Queen Headboard Set</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(11)</span>
+          </div>
+          <div class="product-price">R4,299.00</div>
+          <a href="/Home/Contact?product=Queen+Headboard+Set" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card reveal" data-cat="accessories">
+        <div class="product-img-wrap">
+          <img src="/images/shop/ottoman.jpg" alt="Velvet Ottoman" class="product-img" onerror="this.src='/images/shop/accent-chair.jpg'" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Furniture Accessories</div>
+          <h3 class="product-title">Velvet Ottoman</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(14)</span>
+          </div>
+          <div class="product-price">R2,199.00</div>
+          <a href="/Home/Contact?product=Velvet+Ottoman" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card reveal" data-cat="wardrobes">
+        <div class="product-img-wrap">
+          <img src="/images/shop/wardrobe-4door.jpg" alt="4 Door Wardrobe" class="product-img" onerror="this.src='/images/shop/wardrobe.jpg'" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <span class="product-badge">Popular</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Wardrobes &amp; Storage</div>
+          <h3 class="product-title">4 Door Wardrobe</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(22)</span>
+          </div>
+          <div class="product-price">R7,499.00</div>
+          <a href="/Home/Contact?product=4+Door+Wardrobe" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 11 -->
+      <div class="product-card reveal" data-cat="essentials">
+        <div class="product-img-wrap">
+          <img src="/images/shop/tv-stand.jpg" alt="TV Entertainment Stand" class="product-img" onerror="this.src='/images/shop/bedside-table.jpg'" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Home Essentials</div>
+          <h3 class="product-title">TV Entertainment Stand</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(19)</span>
+          </div>
+          <div class="product-price">R3,299.00</div>
+          <a href="/Home/Contact?product=TV+Entertainment+Stand" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- Product 12 -->
+      <div class="product-card reveal" data-cat="appliances">
+        <div class="product-img-wrap">
+          <img src="/images/shop/steamer.jpg" alt="Portable Clothes Steamer" class="product-img" />
+          <button class="product-wishlist" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Steamers &amp; Appliances</div>
+          <h3 class="product-title">Portable Clothes Steamer</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="review-count">(27)</span>
+          </div>
+          <div class="product-price">R1,149.00</div>
+          <a href="/Home/Contact?product=Portable+Clothes+Steamer" class="btn-add-cart"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+        </div>
+      </div>
+
+    </div><!-- /product-grid -->
+
+    <div class="shop-load-more">
+      <a href="/Home/Contact" class="btn-gold">Enquire About More Products</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ═════════════════════════════════════════════ -->
+<section class="shop-trust-bar">
+  <div class="trust-items">
+    <div class="trust-item">
+      <i class="bi bi-shield-check"></i>
+      <div>
+        <strong>Secure Payments</strong>
+        <span>Shop with Confidence</span>
+      </div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <i class="bi bi-truck"></i>
+      <div>
+        <strong>Fast Delivery</strong>
+        <span>Across South Africa</span>
+      </div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <i class="bi bi-headset"></i>
+      <div>
+        <strong>Dedicated Support</strong>
+        <span>We're here to help</span>
+      </div>
+    </div>
+    <div class="trust-cta">
+      <span>Build Your Dream Space</span>
+      <strong>with WIMVA Projects</strong>
+    </div>
+  </div>
+</section>
+
+@section Scripts {
+<script>
+(function(){
+  // Category card scroll + filter
+  document.querySelectorAll('.cat-card').forEach(function(card) {
+    card.addEventListener('click', function(e) {
+      var filter = this.dataset.filter;
+      var btn = document.querySelector('.shop-filter[data-cat="' + filter + '"]');
+      if (btn) btn.click();
+    });
+  });
+
+  // Filter logic
+  var filters = document.querySelectorAll('.shop-filter');
+  var cards   = document.querySelectorAll('.product-card');
+  filters.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filters.forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      var cat = this.dataset.cat;
+      cards.forEach(function(card) {
+        var show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Wishlist toggle
+  document.querySelectorAll('.product-wishlist').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var icon = this.querySelector('i');
+      icon.classList.toggle('bi-heart');
+      icon.classList.toggle('bi-heart-fill');
+      this.classList.toggle('active');
+    });
+  });
+})();
+</script>
+}

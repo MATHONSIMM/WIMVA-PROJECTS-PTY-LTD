@@ -1,0 +1,308 @@
+@{
+    ViewData["Title"] = "Services";
+    ViewData["Description"] = "WIMVA Projects offers furniture manufacturing, aluminium windows & doors, glass balustrades, welding & metal fabrication, patio enclosures and building & renovations across South Africa.";
+}
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item active">Services</li>
+      </ol>
+    </nav>
+    <span class="section-label" style="color:var(--gold)">What We Do</span>
+    <h1>Our Services</h1>
+    <p class="lead mt-2" style="color:rgba(255,255,255,0.8);max-width:600px">Six capabilities. One trusted partner. We manage supply, fabrication and installation end-to-end so you deal with one team throughout.</p>
+  </div>
+</section>
+
+<!-- Quick Nav tabs -->
+<nav class="services-tab-nav" aria-label="Service categories">
+  <div class="container">
+    <div class="services-tab-scroll">
+      <a href="#furniture" class="stab active">Furniture &amp; Cabinetry</a>
+      <a href="#aluminium" class="stab">Aluminium Windows</a>
+      <a href="#balustrades" class="stab">Glass Balustrades</a>
+      <a href="#welding" class="stab">Welding &amp; Fabrication</a>
+      <a href="#renovations" class="stab">Building &amp; Renovations</a>
+      <a href="#patio" class="stab">Patio Enclosures</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .services-tab-nav { background: var(--white); border-bottom: 2px solid var(--border); position: sticky; top: 68px; z-index: 900; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .services-tab-scroll { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+  .services-tab-scroll::-webkit-scrollbar { display: none; }
+  .stab {
+    padding: .9rem 1.3rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .2s, border-color .2s;
+    text-decoration: none;
+  }
+  .stab:hover, .stab.active { color: var(--navy); border-bottom-color: var(--gold); }
+</style>
+
+<!-- ══ 01 FURNITURE ════════════════════════════════════════ -->
+<section class="service-section reveal" id="furniture">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="service-section-icon"><i class="bi bi-house-door-fill"></i></div>
+        <span class="section-label">01 — Manufacturing</span>
+        <h2 class="section-title text-start" style="margin-bottom:.5rem">Furniture Manufacturing<br><em>&amp; Cabinetry</em></h2>
+        <div class="gold-rule" style="margin:0 0 1rem"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:1rem">Custom-designed and built to your specification — from kitchen cupboards and wardrobes to fitted storage and bespoke furniture pieces for residential and commercial spaces.</p>
+        <ul class="service-features">
+          <li>Kitchen cupboards &amp; built-in units</li>
+          <li>Wardrobes, drawers &amp; fitted storage</li>
+          <li>Custom lounge &amp; bedroom furniture</li>
+          <li>Commercial cabinetry &amp; millwork</li>
+          <li>MDF, melamine, solid wood &amp; mixed media</li>
+          <li>Supply-only or supply &amp; install</li>
+        </ul>
+        <a href="/Home/Contact" class="btn-gold">Request a Furniture Quote</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="service-gallery-mini">
+          <img src="~/images/furniture-manufacturing.jpg" alt="Custom kitchen cabinetry" loading="lazy" />
+          <img src="~/images/dark-tread-floating-staircase-understair-storage-cabinets-glass-balustrade.jpeg" alt="Under-stair storage cabinets" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 02 ALUMINIUM WINDOWS & DOORS ════════════════════════ -->
+<section class="service-section reveal" id="aluminium" style="background:var(--off)">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <div class="service-section-icon"><i class="bi bi-columns-gap"></i></div>
+        <span class="section-label">02 — Aluminium &amp; Glass</span>
+        <h2 class="section-title text-start" style="margin-bottom:.5rem">Aluminium Windows<br><em>&amp; Doors</em></h2>
+        <div class="gold-rule" style="margin:0 0 1rem"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:1rem">Precision-fabricated aluminium frames in a range of finishes — anthracite grey, bronze, black or white. We supply, deliver and install for residential and commercial projects of any size.</p>
+        <ul class="service-features">
+          <li>Sliding, top-hung &amp; casement windows</li>
+          <li>Pivot, bifold, sliding &amp; flush doors</li>
+          <li>Bay windows &amp; panoramic multi-pane units</li>
+          <li>Crealco profiles — all standard &amp; custom sizes</li>
+          <li>Anthracite, bronze, black &amp; white finishes</li>
+          <li>Clear, frosted &amp; tinted glass options</li>
+        </ul>
+        <a href="/Home/Contact" class="btn-gold">Request a Window &amp; Door Quote</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="service-gallery-mini">
+          <img src="~/images/main-building.jpg" alt="Modern residence with aluminium windows and doors" loading="lazy" />
+          <img src="~/images/anthracite-aluminium-panoramic-window-5-pane-installed-dark-cladding.jpeg" alt="5-pane panoramic window installed" loading="lazy" />
+          <img src="~/images/dark-bronze-aluminium-bifold-door-4-panel-installed-residential-exterior.jpeg" alt="Dark bronze bifold door" loading="lazy" />
+          <img src="~/images/black-aluminium-bifold-door-4-panel-frosted-glass-brick-wall-installation.jpeg" alt="Black bifold door with frosted glass" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 03 GLASS BALUSTRADES ════════════════════════════════ -->
+<section class="service-section reveal" id="balustrades">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="service-section-icon"><i class="bi bi-layers-fill"></i></div>
+        <span class="section-label">03 — Aluminium &amp; Glass</span>
+        <h2 class="section-title text-start" style="margin-bottom:.5rem">Glass Balustrades<br><em>&amp; Staircases</em></h2>
+        <div class="gold-rule" style="margin:0 0 1rem"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:1rem">Frameless and semi-frameless glass balustrades, floating staircases and stainless-steel standoff systems — adding light, elegance and safety to stairwells, balconies, pool areas and terraces.</p>
+        <ul class="service-features">
+          <li>Frameless glass balustrades — pool &amp; staircase</li>
+          <li>Stainless steel standoff &amp; spigot systems</li>
+          <li>Mono-stringer floating staircases</li>
+          <li>Spiral staircases — steel, concrete &amp; timber</li>
+          <li>Chrome, black &amp; brushed stainless handrails</li>
+          <li>Horizontal bar &amp; rod balustrade alternatives</li>
+        </ul>
+        <a href="/Home/Contact" class="btn-gold">Request a Balustrade Quote</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="service-gallery-mini">
+          <img src="~/images/carpentry-woodwork.jpg" alt="Wood staircase with frameless glass balustrade" loading="lazy" />
+          <img src="~/images/marble-staircase-led-strip-lighting-glass-balustrade-premium.jpeg" alt="Marble staircase with LED strip lighting" loading="lazy" />
+          <img src="~/images/white-floating-staircase-glass-balustrade-chrome-handrail-luxury.jpeg" alt="White floating staircase" loading="lazy" />
+          <img src="~/images/frameless-glass-balustrade-topdown-pool-view-upper-landing.jpeg" alt="Frameless balustrade pool view" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 04 WELDING & METAL FABRICATION ═══════════════════════ -->
+<section class="service-section reveal" id="welding" style="background:var(--off)">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <div class="service-section-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+        <span class="section-label">04 — Metalwork &amp; Construction</span>
+        <h2 class="section-title text-start" style="margin-bottom:.5rem">Welding &amp;<br><em>Metal Fabrication</em></h2>
+        <div class="gold-rule" style="margin:0 0 1rem"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:1rem">Custom steel structures, gates, security products and decorative metalwork fabricated in-house. From laser-cut feature gates to carports and pergola frames, we build to your design and specification.</p>
+        <ul class="service-features">
+          <li>Security gates, fences &amp; burglar bars</li>
+          <li>Laser-cut decorative steel panels &amp; gates</li>
+          <li>Steel carports, pergolas &amp; louvre panels</li>
+          <li>Structural steel beams &amp; supports</li>
+          <li>Custom braai &amp; smoker units</li>
+          <li>Steel repairs, modifications &amp; fabrication</li>
+        </ul>
+        <a href="/Home/Contact" class="btn-gold">Request a Fabrication Quote</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="service-gallery-mini">
+          <img src="~/images/welding-metal-fabrication.jpg" alt="Custom steel gate fabrication" loading="lazy" />
+          <img src="~/images/welder-installing-stainless-steel-balustrade-railing-sparks-indoor.jpeg" alt="Welder at work" loading="lazy" />
+          <img src="~/images/custom-built-smoker-product-hero-render-flyer.jpeg" alt="Custom smoker unit" loading="lazy" />
+          <img src="~/images/charcoal-steel-louvre-cladding-panel-3x4-grid-residential-yard.jpeg" alt="Steel louvre panels" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 05 BUILDING & RENOVATIONS ══════════════════════════ -->
+<section class="service-section reveal" id="renovations">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="service-section-icon"><i class="bi bi-buildings-fill"></i></div>
+        <span class="section-label">05 — Metalwork &amp; Construction</span>
+        <h2 class="section-title text-start" style="margin-bottom:.5rem">Building &amp;<br><em>Renovations</em></h2>
+        <div class="gold-rule" style="margin:0 0 1rem"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:1rem">End-to-end property improvements and renovations for residential and commercial clients. Scope, materials, pricing and lead times are agreed before work begins — no surprises.</p>
+        <ul class="service-features">
+          <li>Full-scope residential renovations</li>
+          <li>Commercial property improvements</li>
+          <li>Structural modifications &amp; additions</li>
+          <li>Tiling, plastering &amp; finishing work</li>
+          <li>Ceiling installations &amp; partitioning</li>
+          <li>Project management from start to completion</li>
+        </ul>
+        <a href="/Home/Contact" class="btn-gold">Request a Renovation Quote</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="service-gallery-mini">
+          <img src="~/images/building-construction.jpg" alt="Residential construction in progress" loading="lazy" />
+          <img src="~/images/renovations-property-improvements.jpg" alt="Modern bathroom renovation" loading="lazy" />
+          <img src="~/images/glass-balustrade-exterior-installation-double-storey-residential-south-africa.jpeg" alt="Double-storey residential exterior" loading="lazy" />
+          <img src="~/images/steel-mono-stringer-staircase-frame-under-construction-bare-concrete.jpeg" alt="Mono stringer staircase under construction" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 06 PATIO ENCLOSURES ════════════════════════════════ -->
+<section class="service-section reveal" id="patio" style="background:var(--off)">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <div class="service-section-icon"><i class="bi bi-sun-fill"></i></div>
+        <span class="section-label">06 — Aluminium &amp; Glass</span>
+        <h2 class="section-title text-start" style="margin-bottom:.5rem">Patio Enclosure<br><em>&amp; Carpentry</em></h2>
+        <div class="gold-rule" style="margin:0 0 1rem"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:1rem">Glass lean-to enclosures, pergolas, canopies and patio covers that extend your living space and work year-round. We also carry out bespoke carpentry — doors, frames, shelving, ceilings and custom woodwork.</p>
+        <ul class="service-features">
+          <li>Glass lean-to &amp; patio enclosures</li>
+          <li>Flat-roof glass canopies &amp; skylights</li>
+          <li>Rooftop glass skylights &amp; ridge installations</li>
+          <li>Pergolas &amp; shade structures</li>
+          <li>Custom carpentry &amp; wooden doors</li>
+          <li>Ceiling boards, shelving &amp; fitted woodwork</li>
+        </ul>
+        <a href="/Home/Contact" class="btn-gold">Request a Patio &amp; Carpentry Quote</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="service-gallery-mini">
+          <img src="~/images/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa.jpeg" alt="Completed patio enclosure at evening" loading="lazy" />
+          <img src="~/images/glass-flat-roof-canopy-white-frame-exterior-wimva-project.jpeg" alt="Flat roof glass canopy" loading="lazy" />
+          <img src="~/images/rooftop-glass-skylight-ridge-installation-worker-on-roof.jpeg" alt="Skylight installation" loading="lazy" />
+          <img src="~/images/anthracite-aluminium-glass-patio-enclosure-lean-to-under-construction-sa.jpeg" alt="Patio enclosure under construction" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CARPORTS & SMOKERS ═══════════════════════════════════ -->
+<section class="service-section reveal" id="carports">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="service-section-icon"><i class="bi bi-car-front-fill"></i></div>
+        <span class="section-label">07 — Metalwork &amp; Outdoor</span>
+        <h2 class="section-title text-start" style="margin-bottom:.5rem">Steel Carports, Pergolas<br><em>&amp; Outdoor Structures</em></h2>
+        <div class="gold-rule" style="margin:0 0 1rem"></div>
+        <p style="color:#555;line-height:1.8;margin-bottom:1rem">From solar-panel-ready carports to decorative louvre pergolas — built in steel, finished to your chosen colour and installed on site. We also design and build custom braai &amp; smoker units to spec.</p>
+        <ul class="service-features">
+          <li>Steel carports — corrugated, IBR &amp; louvre roofs</li>
+          <li>Solar-panel-ready carport structures</li>
+          <li>Steel &amp; louvre pergolas</li>
+          <li>Decorative garden &amp; boundary structures</li>
+          <li>Custom braai pits &amp; entertainment areas</li>
+          <li>Made-to-spec smoker units</li>
+        </ul>
+        <a href="/Home/Contact" class="btn-gold">Request a Carport / Pergola Quote</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="service-gallery-mini">
+          <img src="~/images/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb.jpeg" alt="Steel carport with solar panels" loading="lazy" />
+          <img src="~/images/black-steel-louvre-carport-pergola-arabic-modern-residential-completed.jpeg" alt="Black louvre carport pergola" loading="lazy" />
+          <img src="~/images/custom-built-smoker-lifestyle-marketing-flyer.jpeg" alt="Custom built smoker lifestyle" loading="lazy" />
+          <img src="~/images/steel-carport-pergola-corrugated-roof-solar-panels-residential-sa.jpeg" alt="Solar carport" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOTTOM CTA ════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="cta-banner-bg" style="background-image:url('/images/glass-balustrade-installation-marble-stone-steps-double-volume.jpeg')"></div>
+  <div class="cta-banner-overlay"></div>
+  <div class="container cta-banner-content reveal">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <span class="section-label" style="color:var(--gold)">Start Your Project</span>
+        <h2 style="color:#fff;font-size:clamp(1.8rem,3.5vw,2.8rem);margin:.5rem 0 1rem">Not Sure Which Service<br>You Need?</h2>
+        <p style="color:rgba(255,255,255,0.85);font-size:1.05rem;margin-bottom:2rem">Tell us about your project and we'll recommend the right approach. Free site visit, no obligation.</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+          <a asp-controller="Home" asp-action="Contact" class="btn-hero-primary">Get a Free Quote</a>
+          <a href="tel:+27656499256" class="btn-hero-outline"><i class="bi bi-telephone me-2"></i>Call Wilfred</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+@section Scripts {
+<script>
+  // highlight the active tab based on scroll position
+  const sections = document.querySelectorAll('section[id]');
+  const tabs = document.querySelectorAll('.stab');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + cur));
+  }, { passive: true });
+</script>
+}

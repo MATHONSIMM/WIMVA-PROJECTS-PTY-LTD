@@ -1,0 +1,162 @@
+@{
+    ViewData["Title"] = "Project Gallery";
+    ViewData["Description"] = "Browse WIMVA Projects' portfolio — glass balustrades, aluminium windows, steel carports, bespoke cabinetry and more across South Africa.";
+}
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item active">Gallery</li>
+      </ol>
+    </nav>
+    <span class="section-label">Our Portfolio</span>
+    <h1>Project Gallery</h1>
+    <p class="lead mt-2" style="color:rgba(255,255,255,0.8);max-width:580px">Every image is a completed WIMVA project — click to enlarge.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Filter Buttons -->
+    <div class="d-flex flex-wrap gap-2 mb-4" id="gallery-filters">
+      <button class="btn btn-sm btn-warning fw-bold active" data-filter="all">All Projects</button>
+      <button class="btn btn-sm btn-outline-secondary" data-filter="balustrade">Glass & Balustrades</button>
+      <button class="btn btn-sm btn-outline-secondary" data-filter="aluminium">Aluminium</button>
+      <button class="btn btn-sm btn-outline-secondary" data-filter="steel">Steel & Metalwork</button>
+      <button class="btn btn-sm btn-outline-secondary" data-filter="carpentry">Carpentry</button>
+      <button class="btn btn-sm btn-outline-secondary" data-filter="renovation">Renovations</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+
+      <!-- Glass & Balustrades -->
+      <div class="gallery-item" data-cat="balustrade">
+        <img src="~/images/glass-balustrade-staircase-completed-modern.jpeg" alt="Modern glass balustrade staircase" loading="lazy" />
+        <div class="gallery-overlay">Glass Balustrade Staircase</div>
+      </div>
+      <div class="gallery-item" data-cat="balustrade">
+        <img src="~/images/steel-wood-floating-staircase-glass-balustrade-double-volume-interior.jpeg" alt="Floating staircase with glass balustrade" loading="lazy" />
+        <div class="gallery-overlay">Floating Staircase | Glass Balustrade</div>
+      </div>
+      <div class="gallery-item" data-cat="balustrade">
+        <img src="~/images/frameless-glass-balustrade-topdown-pool-view-upper-landing.jpeg" alt="Frameless glass pool fence" loading="lazy" />
+        <div class="gallery-overlay">Frameless Pool Fence</div>
+      </div>
+      <div class="gallery-item" data-cat="balustrade">
+        <img src="~/images/rooftop-glass-skylight-ridge-installation-worker-on-roof.jpeg" alt="Glass skylight installation" loading="lazy" />
+        <div class="gallery-overlay">Glass Skylight | Double Volume</div>
+      </div>
+      <div class="gallery-item" data-cat="balustrade">
+        <img src="~/images/glass-flat-roof-canopy-white-frame-exterior-wimva-project.jpeg" alt="Frameless glass shower enclosure" loading="lazy" />
+        <div class="gallery-overlay">Frameless Shower Enclosure</div>
+      </div>
+
+      <!-- Aluminium -->
+      <div class="gallery-item" data-cat="aluminium">
+        <img src="~/images/anthracite-aluminium-pivot-door-geometric-glass-panels-wimva.jpeg" alt="Anthracite aluminium sliding door" loading="lazy" />
+        <div class="gallery-overlay">Anthracite Sliding Door</div>
+      </div>
+      <div class="gallery-item" data-cat="aluminium">
+        <img src="~/images/aluminium-folding-stacking-doors-installed-residential.jpeg" alt="White aluminium stacking door" loading="lazy" />
+        <div class="gallery-overlay">Aluminium Stacking Door</div>
+      </div>
+      <div class="gallery-item" data-cat="aluminium">
+        <img src="~/images/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa.jpeg" alt="Aluminium patio enclosure" loading="lazy" />
+        <div class="gallery-overlay">Aluminium Patio Enclosure</div>
+      </div>
+      <div class="gallery-item" data-cat="aluminium">
+        <img src="~/images/anthracite-aluminium-top-hung-window-clear-glass-2-pane-portrait-wimva.jpeg" alt="Anthracite aluminium casement window" loading="lazy" />
+        <div class="gallery-overlay">Anthracite Casement Window</div>
+      </div>
+      <div class="gallery-item" data-cat="aluminium">
+        <img src="~/images/white-aluminium-window-3-pane-residential-sandstone-brick-installed.jpeg" alt="Aluminium louvre window" loading="lazy" />
+        <div class="gallery-overlay">Aluminium Louvre Window</div>
+      </div>
+
+      <!-- Steel & Metalwork -->
+      <div class="gallery-item" data-cat="steel">
+        <img src="~/images/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb.jpeg" alt="Double steel carport" loading="lazy" />
+        <div class="gallery-overlay">Double Steel Carport</div>
+      </div>
+      <div class="gallery-item" data-cat="steel">
+        <img src="~/images/black-steel-louvre-carport-pergola-arabic-modern-residential-completed.jpeg" alt="Steel pergola with shade net" loading="lazy" />
+        <div class="gallery-overlay">Steel Pergola | Shade Net</div>
+      </div>
+      <div class="gallery-item" data-cat="steel">
+        <img src="~/images/charcoal-steel-louvre-cladding-panel-3x4-grid-residential-yard.jpeg" alt="Steel braai pergola" loading="lazy" />
+        <div class="gallery-overlay">Steel Braai Pergola</div>
+      </div>
+      <div class="gallery-item" data-cat="steel">
+        <img src="~/images/steel-laser-cut-geometric-gate-pergola-under-construction-arabic-villa.jpeg" alt="Steel sliding driveway gate" loading="lazy" />
+        <div class="gallery-overlay">Steel Sliding Gate</div>
+      </div>
+      <div class="gallery-item" data-cat="steel">
+        <img src="~/images/welder-installing-stainless-steel-balustrade-railing-sparks-indoor.jpeg" alt="Steel fabrication in workshop" loading="lazy" />
+        <div class="gallery-overlay">Workshop Fabrication</div>
+      </div>
+
+      <!-- Carpentry -->
+      <div class="gallery-item" data-cat="carpentry">
+        <img src="~/images/dark-tread-floating-staircase-understair-storage-cabinets-glass-balustrade.jpeg" alt="Custom kitchen cabinetry" loading="lazy" />
+        <div class="gallery-overlay">Custom Kitchen Cabinetry</div>
+      </div>
+      <div class="gallery-item" data-cat="carpentry">
+        <img src="~/images/dark-wood-staircase-glass-balustrade-stone-cladded-wall-modern.jpeg" alt="Built-in bedroom wardrobe" loading="lazy" />
+        <div class="gallery-overlay">Built-in Wardrobe</div>
+      </div>
+      <div class="gallery-item" data-cat="carpentry">
+        <img src="~/images/exposed-steel-beam-ceiling-industrial-interior-pendant-lights.jpeg" alt="Custom TV unit" loading="lazy" />
+        <div class="gallery-overlay">Custom TV Unit</div>
+      </div>
+      <div class="gallery-item" data-cat="carpentry">
+        <img src="~/images/custom-built-smoker-product-hero-render-flyer.jpeg" alt="Custom bathroom vanity" loading="lazy" />
+        <div class="gallery-overlay">Bathroom Vanity Cabinet</div>
+      </div>
+
+      <!-- Renovations -->
+      <div class="gallery-item" data-cat="renovation">
+        <img src="~/images/crealco-aluminium-window-frames-prepped-construction-site-wimva.jpeg" alt="Exterior renovation" loading="lazy" />
+        <div class="gallery-overlay">Exterior Renovation</div>
+      </div>
+      <div class="gallery-item" data-cat="renovation">
+        <img src="~/images/exterior-water-feature-stone-wall-glass-basin-residential.jpeg" alt="Garden water feature" loading="lazy" />
+        <div class="gallery-overlay">Garden Water Feature</div>
+      </div>
+      <div class="gallery-item" data-cat="renovation">
+        <img src="~/images/anthracite-aluminium-glass-patio-enclosure-lean-to-under-construction-sa.jpeg" alt="Patio tiling renovation" loading="lazy" />
+        <div class="gallery-overlay">Patio Tiling & Deck</div>
+      </div>
+
+    </div><!-- /gallery-grid -->
+  </div>
+</section>
+
+<section class="section-dark section-sm">
+  <div class="container text-center">
+    <h2 class="mb-3">Like What You See?</h2>
+    <p class="mb-4" style="color:rgba(255,255,255,0.8)">Get in touch for a free site visit and quotation.</p>
+    <a asp-controller="Home" asp-action="Contact" class="btn-gold">Request a Quote</a>
+  </div>
+</section>
+
+@section Scripts {
+<script>
+  // Gallery filter
+  const filters = document.querySelectorAll('#gallery-filters button');
+  const items = document.querySelectorAll('#gallery-grid .gallery-item');
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => { b.classList.remove('active', 'btn-warning'); b.classList.add('btn-outline-secondary'); });
+      btn.classList.add('active', 'btn-warning'); btn.classList.remove('btn-outline-secondary');
+      const filter = btn.getAttribute('data-filter');
+      items.forEach(item => {
+        item.style.display = (filter === 'all' || item.getAttribute('data-cat') === filter) ? 'block' : 'none';
+      });
+    });
+  });
+</script>
+}

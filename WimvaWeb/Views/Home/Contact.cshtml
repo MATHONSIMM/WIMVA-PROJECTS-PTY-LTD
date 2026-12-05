@@ -1,0 +1,160 @@
+@model WimvaWeb.Models.ContactFormModel
+@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["Description"] = "Get in touch with WIMVA Projects (Pty) Ltd for a free site visit and quotation. Call 065 649 9256 or email enquiries@wimvaprojects.co.za.";
+}
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item active">Contact</li>
+      </ol>
+    </nav>
+    <span class="section-label">Get in Touch</span>
+    <h1>Contact WIMVA Projects</h1>
+    <p class="lead mt-2" style="color:rgba(255,255,255,0.8);max-width:580px">Request a free, no-obligation site visit and quotation. We respond within one business day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    @if (TempData["Success"] != null)
+    {
+      <div class="alert-success-custom mb-4 fade-in">
+        <i class="bi bi-check-circle-fill text-warning me-2"></i>
+        <strong>@TempData["Success"]</strong>
+      </div>
+    }
+
+    @if (ViewData["SendError"] != null)
+    {
+      <div class="alert alert-danger mb-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <strong>@ViewData["SendError"]</strong>
+      </div>
+    }
+
+    <div class="row g-4">
+      <!-- Form -->
+      <div class="col-lg-7 fade-in">
+        <div class="contact-box">
+          <h3 class="mb-1">Request a Free Quote</h3>
+          <p class="text-muted mb-4" style="font-size:0.9rem">Fill in the form and Wilfred will be in touch within one business day.</p>
+
+          <form asp-controller="Home" asp-action="Contact" method="post">
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" placeholder="e.g. John Smith" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+              </div>
+              <div class="col-md-6">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="your@email.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+              </div>
+              <div class="col-md-6">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" placeholder="e.g. 071 234 5678" />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+              </div>
+              <div class="col-md-6">
+                <label asp-for="Service" class="form-label"></label>
+                <select asp-for="Service" class="form-select">
+                  <option value="">— Select a service —</option>
+                  <option>Furniture Manufacturing &amp; Cabinetry</option>
+                  <option>Aluminium Windows &amp; Doors</option>
+                  <option>Glass Balustrades &amp; Staircases</option>
+                  <option>Welding &amp; Metal Fabrication</option>
+                  <option>Building &amp; Renovations</option>
+                  <option>Patio Enclosures &amp; Carpentry</option>
+                  <option>Multiple Services</option>
+                  <option>Other / Not Sure</option>
+                </select>
+                <span asp-validation-for="Service" class="text-danger small"></span>
+              </div>
+              <div class="col-12">
+                <label asp-for="Message" class="form-label"></label>
+                <textarea asp-for="Message" class="form-control" rows="5"
+                          placeholder="Describe your project briefly — location, size, timeline, any specific requirements..."></textarea>
+                <span asp-validation-for="Message" class="text-danger small"></span>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-gold w-100 py-3" style="border:none;cursor:pointer;font-size:0.95rem;border-radius:6px">
+                  <i class="bi bi-send me-2"></i>Send Enquiry
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-lg-5 fade-in">
+        <div class="contact-info-card">
+          <h3>Get in Touch</h3>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-person-fill"></i></div>
+            <div>
+              <strong>Contact Person</strong>
+              <p>Wilfred — Director, WIMVA Projects (Pty) Ltd</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <strong>Phone / WhatsApp</strong>
+              <p><a href="tel:+27656499256" style="color:rgba(255,255,255,0.8)">065 649 9256</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:enquiries@wimvaprojects.co.za" style="color:rgba(255,255,255,0.8)">enquiries@wimvaprojects.co.za</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <strong>Service Area</strong>
+              <p>South Africa (Gauteng &amp; surrounding regions)</p>
+            </div>
+          </div>
+
+          <div class="contact-item" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
+            <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <strong>Business Hours</strong>
+              <p>Monday – Friday: 07:00 – 17:00<br>Saturday: 08:00 – 13:00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-3 d-flex gap-2">
+          <a href="tel:+27656499256" class="btn-gold flex-fill text-center py-3" style="border-radius:6px;font-size:0.85rem">
+            <i class="bi bi-telephone me-1"></i> Call Now
+          </a>
+          <a href="https://wa.me/27656499256?text=Hi%20Wilfred%2C%20I%27d%20like%20to%20get%20a%20quote%20from%20WIMVA%20Projects."
+             target="_blank" rel="noopener"
+             class="btn-outline-gold flex-fill text-center py-3" style="border-radius:6px;font-size:0.85rem;border:2px solid #C9A84C;color:#C9A84C">
+            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+}
