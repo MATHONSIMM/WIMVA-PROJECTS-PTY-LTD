@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services – WIMVA Projects (Pty) Ltd</title>
+<meta name="description" content="WIMVA Projects offers furniture &amp; cabinetry, aluminium windows &amp; doors, glass balustrades, welding, building renovations, patio enclosures and carports across Gauteng.">
+<link rel="icon" type="image/png" href="images/Logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.services-tab-nav{position:sticky;top:70px;z-index:100;background:#fff;border-bottom:2px solid #eee;padding:.5rem 0;}
+.services-tab-nav .nav-link{color:var(--navy);font-weight:600;padding:.5rem 1rem;border-radius:0;border-bottom:3px solid transparent;transition:.2s;}
+.services-tab-nav .nav-link.active,.services-tab-nav .nav-link:hover{color:var(--gold);border-bottom-color:var(--gold);}
+.service-section{scroll-margin-top:130px;padding:5rem 0;}
+.service-section:nth-child(even){background:#f8f9fa;}
+.service-section-img{border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.12);}
+.service-mini-gallery{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem;}
+.service-mini-gallery img{width:calc(50% - .4rem);border-radius:8px;object-fit:cover;height:120px;}
+</style>
+</head>
+<body>
+<script src="js/layout.js" data-root="./" data-page="services"></script>
+
+<!-- PAGE HERO -->
+<section class="page-hero" style="background-image:url('images/furniture-manufacturing.jpg')">
+  <div class="page-hero-overlay"></div>
+  <div class="container page-hero-content">
+    <h1>Our Services</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-hero">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Services</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- TAB NAV -->
+<nav class="services-tab-nav">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-1" id="servicesTabs">
+      <a href="#furniture" class="nav-link" data-tab="furniture">Furniture</a>
+      <a href="#aluminium" class="nav-link" data-tab="aluminium">Aluminium</a>
+      <a href="#balustrades" class="nav-link" data-tab="balustrades">Balustrades</a>
+      <a href="#welding" class="nav-link" data-tab="welding">Welding</a>
+      <a href="#renovations" class="nav-link" data-tab="renovations">Renovations</a>
+      <a href="#patio" class="nav-link" data-tab="patio">Patio</a>
+      <a href="#carports" class="nav-link" data-tab="carports">Carports</a>
+    </div>
+  </div>
+</nav>
+
+<!-- FURNITURE -->
+<section class="service-section" id="furniture">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal-left">
+        <div class="service-section-img">
+          <img src="images/furniture-manufacturing.jpg" alt="Custom Furniture Manufacturing" class="img-fluid w-100">
+        </div>
+        <div class="service-mini-gallery">
+          <img src="images/carpentry-woodwork.jpg" alt="Carpentry">
+          <img src="images/renovation-1.jpg" alt="Built-in cabinetry">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-right">
+        <span class="section-tag">Manufacturing</span>
+        <h2>Furniture &amp; Cabinetry</h2>
+        <p>We design and manufacture bespoke furniture and cabinetry tailored to your exact requirements — from full kitchen units to built-in wardrobes and office furniture.</p>
+        <ul class="service-list">
+          <li><i class="bi bi-check-circle-fill"></i>Custom kitchen cabinets and countertops</li>
+          <li><i class="bi bi-check-circle-fill"></i>Built-in wardrobes and closets</li>
+          <li><i class="bi bi-check-circle-fill"></i>Office desks, shelving and storage</li>
+          <li><i class="bi bi-check-circle-fill"></i>TV units, display cabinets and vanities</li>
+          <li><i class="bi bi-check-circle-fill"></i>Premium materials: solid wood, MDF, melamine</li>
+        </ul>
+        <a href="contact.html" class="btn-gold mt-3">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALUMINIUM -->
+<section class="service-section" id="aluminium">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6 reveal-right">
+        <div class="service-section-img">
+          <img src="images/aluminium-1.jpg" alt="Aluminium Windows and Doors" class="img-fluid w-100">
+        </div>
+        <div class="service-mini-gallery">
+          <img src="images/aluminium-2.jpg" alt="Aluminium sliding door">
+          <img src="images/aluminium-3.jpg" alt="Shopfront aluminium">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-left">
+        <span class="section-tag">Aluminium &amp; Glass</span>
+        <h2>Aluminium Windows &amp; Doors</h2>
+        <p>Energy-efficient, low-maintenance aluminium window and door systems for residential and commercial properties throughout Gauteng.</p>
+        <ul class="service-list">
+          <li><i class="bi bi-check-circle-fill"></i>Sliding and hinged aluminium windows</li>
+          <li><i class="bi bi-check-circle-fill"></i>Aluminium sliding and bi-fold doors</li>
+          <li><i class="bi bi-check-circle-fill"></i>Shopfronts and commercial glazing</li>
+          <li><i class="bi bi-check-circle-fill"></i>Curtain wall systems</li>
+          <li><i class="bi bi-check-circle-fill"></i>Supply, fabrication and installation</li>
+        </ul>
+        <a href="contact.html" class="btn-gold mt-3">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BALUSTRADES -->
+<section class="service-section" id="balustrades">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal-left">
+        <div class="service-section-img">
+          <img src="images/balustrade-1.jpg" alt="Glass Balustrades" class="img-fluid w-100">
+        </div>
+        <div class="service-mini-gallery">
+          <img src="images/balustrade-2.jpg" alt="Stainless steel balustrade">
+          <img src="images/balustrade-3.jpg" alt="Frameless glass">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-right">
+        <span class="section-tag">Aluminium &amp; Glass</span>
+        <h2>Glass Balustrades &amp; Staircases</h2>
+        <p>Elegant frameless and semi-frameless glass balustrade systems that enhance safety and style in any space.</p>
+        <ul class="service-list">
+          <li><i class="bi bi-check-circle-fill"></i>Frameless glass pool and staircase balustrades</li>
+          <li><i class="bi bi-check-circle-fill"></i>Stainless steel post systems</li>
+          <li><i class="bi bi-check-circle-fill"></i>Aluminium-framed glass panels</li>
+          <li><i class="bi bi-check-circle-fill"></i>Handrails and guard rails</li>
+          <li><i class="bi bi-check-circle-fill"></i>Residential and commercial installations</li>
+        </ul>
+        <a href="contact.html" class="btn-gold mt-3">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WELDING -->
+<section class="service-section" id="welding">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6 reveal-right">
+        <div class="service-section-img">
+          <img src="images/welding-metal-fabrication.jpg" alt="Welding and Metal Fabrication" class="img-fluid w-100">
+        </div>
+        <div class="service-mini-gallery">
+          <img src="images/steel-1.jpg" alt="Steel gate">
+          <img src="images/steel-2.jpg" alt="Burglar bars">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-left">
+        <span class="section-tag">Metalwork</span>
+        <h2>Welding &amp; Metal Fabrication</h2>
+        <p>Precision welding and metal fabrication services for security, structural and decorative applications.</p>
+        <ul class="service-list">
+          <li><i class="bi bi-check-circle-fill"></i>Steel security gates and doors</li>
+          <li><i class="bi bi-check-circle-fill"></i>Burglar bars and security screens</li>
+          <li><i class="bi bi-check-circle-fill"></i>Steel staircases and railings</li>
+          <li><i class="bi bi-check-circle-fill"></i>Structural steel beams and frames</li>
+          <li><i class="bi bi-check-circle-fill"></i>Bespoke metal artwork and furniture frames</li>
+        </ul>
+        <a href="contact.html" class="btn-gold mt-3">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RENOVATIONS -->
+<section class="service-section" id="renovations">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal-left">
+        <div class="service-section-img">
+          <img src="images/renovations-property-improvements.jpg" alt="Building Renovations" class="img-fluid w-100">
+        </div>
+        <div class="service-mini-gallery">
+          <img src="images/renovation-1.jpg" alt="Interior renovation">
+          <img src="images/building-construction.jpg" alt="Construction">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-right">
+        <span class="section-tag">Building</span>
+        <h2>Building &amp; Renovations</h2>
+        <p>End-to-end building and renovation services for residential and commercial clients across Gauteng.</p>
+        <ul class="service-list">
+          <li><i class="bi bi-check-circle-fill"></i>Full interior and exterior renovations</li>
+          <li><i class="bi bi-check-circle-fill"></i>Extensions and additions</li>
+          <li><i class="bi bi-check-circle-fill"></i>Plastering, tiling and painting</li>
+          <li><i class="bi bi-check-circle-fill"></i>Bathroom and kitchen refurbishments</li>
+          <li><i class="bi bi-check-circle-fill"></i>Property improvement and maintenance</li>
+        </ul>
+        <a href="contact.html" class="btn-gold mt-3">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIO -->
+<section class="service-section" id="patio">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6 reveal-right">
+        <div class="service-section-img">
+          <img src="images/carpentry-woodwork.jpg" alt="Patio Enclosures" class="img-fluid w-100">
+        </div>
+        <div class="service-mini-gallery">
+          <img src="images/renovation-1.jpg" alt="Patio decking">
+          <img src="images/furniture-manufacturing.jpg" alt="Patio furniture">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-left">
+        <span class="section-tag">Outdoor Living</span>
+        <h2>Patio Enclosures &amp; Carpentry</h2>
+        <p>Transform your outdoor space with quality patio enclosures, pergolas and bespoke carpentry solutions.</p>
+        <ul class="service-list">
+          <li><i class="bi bi-check-circle-fill"></i>Timber and aluminium patio enclosures</li>
+          <li><i class="bi bi-check-circle-fill"></i>Pergolas and gazebos</li>
+          <li><i class="bi bi-check-circle-fill"></i>Wooden decking and cladding</li>
+          <li><i class="bi bi-check-circle-fill"></i>Bespoke carpentry and joinery</li>
+          <li><i class="bi bi-check-circle-fill"></i>Outdoor entertainment area fit-outs</li>
+        </ul>
+        <a href="contact.html" class="btn-gold mt-3">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARPORTS -->
+<section class="service-section" id="carports">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal-left">
+        <div class="service-section-img">
+          <img src="images/welding-metal-fabrication.jpg" alt="Carports" class="img-fluid w-100">
+        </div>
+        <div class="service-mini-gallery">
+          <img src="images/steel-1.jpg" alt="Steel carport frame">
+          <img src="images/renovation-1.jpg" alt="Carport installation">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-right">
+        <span class="section-tag">Structures</span>
+        <h2>Carports &amp; Shade Structures</h2>
+        <p>Durable, weather-resistant carports and shade structures fabricated from steel and aluminium.</p>
+        <ul class="service-list">
+          <li><i class="bi bi-check-circle-fill"></i>Single and double carports</li>
+          <li><i class="bi bi-check-circle-fill"></i>Steel and aluminium frame structures</li>
+          <li><i class="bi bi-check-circle-fill"></i>IBR and polycarbonate roofing</li>
+          <li><i class="bi bi-check-circle-fill"></i>Shade sails and sail structures</li>
+          <li><i class="bi bi-check-circle-fill"></i>Custom sizes and configurations</li>
+        </ul>
+        <a href="contact.html" class="btn-gold mt-3">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container cta-inner reveal">
+    <div>
+      <h2>Need Any of These Services?</h2>
+      <p>Contact Wilfred today for a free, no-obligation site visit and quotation.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn-cta-primary">Get a Free Quote</a>
+      <a href="tel:+27656499256" class="btn-cta-secondary"><i class="bi bi-telephone-fill"></i> 065 649 9256</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const tabs=document.querySelectorAll('[data-tab]');
+  const sections={};
+  tabs.forEach(t=>{ sections[t.dataset.tab]=document.getElementById(t.dataset.tab); });
+  function setActive(){
+    const scrollY=window.scrollY+140;
+    let cur='';
+    Object.entries(sections).forEach(([k,el])=>{ if(el&&el.offsetTop<=scrollY)cur=k; });
+    tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===cur));
+  }
+  window.addEventListener('scroll',setActive,{passive:true});
+  setActive();
+})();
+</script>
+</body>
+</html>
