@@ -63,6 +63,40 @@
     }
   });
 
+  // Floating WhatsApp button: a speech bubble with rotating lines appears after a few seconds
+  var waf = document.getElementById('wa-float');
+  if (waf) {
+    var line = waf.querySelector('.wa-line');
+    var lines = [
+      'Got a project? Let&rsquo;s talk.',
+      'Send a photo, get a quote.<small>Windows, doors, patios, steel</small>',
+      'Need it measured?<small>Ask Wilfred on WhatsApp</small>',
+      'Built in Gauteng, made to fit.<small>Chat to us now</small>'
+    ];
+    var k = 0, rot = null, dismissed = false;
+    try { dismissed = sessionStorage.getItem('wimva-wa-bubble') === 'off'; } catch (e) {}
+    var next = function () {
+      line.classList.add('swap');
+      setTimeout(function () { k = (k + 1) % lines.length; line.innerHTML = lines[k]; line.classList.remove('swap'); }, 300);
+    };
+    var hideBubble = function (remember) {
+      waf.classList.remove('show-bubble'); clearInterval(rot);
+      if (remember) { try { sessionStorage.setItem('wimva-wa-bubble', 'off'); } catch (e) {} }
+    };
+    if (!dismissed) {
+      setTimeout(function () {
+        waf.classList.add('show-bubble');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) rot = setInterval(next, 4500);
+        // tuck the bubble away after a while so it never gets in the way; the button stays
+        setTimeout(function () { hideBubble(false); }, 30000);
+      }, 3500);
+    }
+    waf.querySelector('.wa-bubble-x').addEventListener('click', function () { hideBubble(true); });
+    waf.querySelector('.wa-btn').addEventListener('mouseenter', function () { if (!waf.classList.contains('show-bubble')) { line.innerHTML = lines[0]; waf.classList.add('show-bubble'); } });
+    waf.querySelector('.wa-btn').addEventListener('mouseleave', function () { if (!rot) waf.classList.remove('show-bubble'); });
+    waf.querySelector('.wa-btn').addEventListener('click', function () { hideBubble(true); });
+  }
+
   // Services dropdown: hover on desktop, tap the arrow on phones, Esc or click outside to close
   var menu = document.querySelector('.has-menu');
   if (menu) {

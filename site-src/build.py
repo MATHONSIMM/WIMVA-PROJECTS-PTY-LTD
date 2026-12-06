@@ -302,6 +302,16 @@ def page(name, meta, body):
 {body}
 </main>
 {footer()}
+<div class="wa-float" id="wa-float">
+  <div class="wa-bubble" role="status" aria-live="polite">
+    <button type="button" class="wa-bubble-x" aria-label="Hide message">{icon('close')}</button>
+    <p class="wa-line">Got a project? Let&rsquo;s talk.</p>
+  </div>
+  <a class="wa-btn" href="{wa('Hi Wilfred, I am on the WIMVA website (' + meta['title'].split('|')[0].strip() + ') and I would like some help.')}" target="_blank" rel="noopener" aria-label="Chat to WIMVA on WhatsApp">
+    <span class="wa-ring" aria-hidden="true"></span><span class="wa-ring r2" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.6-.4Z"/></svg>
+  </a>
+</div>
 <aside class="cart" id="cart" aria-label="Your cart" aria-hidden="true" inert>
   <div class="cart-head"><h2>Your cart</h2><button type="button" class="icon-btn cart-close" aria-label="Close cart">{icon('close')}</button></div>
   <div class="cart-items" id="cart-items"></div>

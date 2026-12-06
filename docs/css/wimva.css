@@ -665,3 +665,29 @@ body.cart-lock{overflow:hidden}
 .p-basis{font-size:.78rem;color:var(--ink-3);margin:0 0 14px}
 .ci-side small,.s-item small{font-weight:400;font-size:.72rem;color:var(--ink-3)}
 .size-note{margin:-6px 0 0}
+
+/* Floating WhatsApp button */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:80;display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+.wa-btn{pointer-events:auto;position:relative;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -8px rgba(18,140,74,.6),0 4px 10px rgba(0,0,0,.15);transform:scale(0);animation:wa-in .6s cubic-bezier(.2,1.4,.4,1) 1.2s forwards,wa-nudge 7s ease-in-out 4s infinite;transition:box-shadow .2s}
+.wa-btn:hover{color:#fff;box-shadow:0 16px 34px -8px rgba(18,140,74,.75),0 4px 12px rgba(0,0,0,.2)}
+.wa-btn:hover svg{transform:rotate(-10deg) scale(1.06)}
+.wa-btn svg{width:32px;height:32px;position:relative;z-index:1;transition:transform .25s}
+.wa-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;opacity:0;animation:wa-ring 2.8s ease-out 2s infinite}
+.wa-ring.r2{animation-delay:3.4s}
+@keyframes wa-in{to{transform:scale(1)}}
+@keyframes wa-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes wa-nudge{0%,88%,100%{transform:scale(1) rotate(0)}90%{transform:scale(1.08) rotate(-8deg)}92%{transform:scale(1.08) rotate(8deg)}94%{transform:scale(1.08) rotate(-6deg)}96%{transform:scale(1) rotate(0)}}
+.wa-bubble{pointer-events:auto;position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:3px solid #25D366;padding:12px 34px 12px 14px;margin-bottom:8px;max-width:230px;box-shadow:0 14px 34px -14px var(--shadow);opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;transition:opacity .35s ease,transform .35s ease;visibility:hidden}
+.wa-float.show-bubble .wa-bubble{opacity:1;transform:none;visibility:visible}
+.wa-bubble::after{content:"";position:absolute;right:-7px;bottom:16px;width:12px;height:12px;background:var(--surface);border-right:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.wa-line{margin:0;font:600 .92rem/1.35 var(--body);transition:opacity .3s ease,transform .3s ease}
+.wa-line.swap{opacity:0;transform:translateY(6px)}
+.wa-line small{display:block;font-weight:400;font-size:.78rem;color:var(--ink-3);margin-top:2px}
+.wa-bubble-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:none;color:var(--ink-3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.wa-bubble-x .ic{width:14px;height:14px}
+.wa-bubble-x:hover{color:var(--ink)}
+body.cart-lock .wa-float{opacity:0;pointer-events:none}
+@media (max-width:600px){.wa-float{right:14px;bottom:14px}.wa-btn{width:56px;height:56px}.wa-btn svg{width:29px;height:29px}.wa-bubble{max-width:190px}}
+@media print{.wa-float{display:none}}
+@media (prefers-reduced-motion:reduce){.wa-btn{transform:none}.wa-ring{display:none}}
+.toast{bottom:96px}
