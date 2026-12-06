@@ -107,3 +107,19 @@ PRODUCTS = [
          img='glass-flat-roof-canopy-white-frame-exterior-wimva-project',
          desc='White-framed glass canopy for entrances and patios.'),
 ]
+
+# Made-to-measure products show a "from" price: the final price depends on size and type.
+BASIS = {
+    'windows': 'Price depends on the width and height, the window type, the glass and the frame colour.',
+    'doors': 'Price depends on the opening size, the door type, the number of panels and the glass.',
+    'patio': 'Price depends on the length and height of the area, the glass, and the doors and windows you choose.',
+    'glass': 'Price depends on the length or height, the glass thickness and the fittings.',
+    'steel': 'Price depends on the size, the roof sheeting and the finish.',
+    'outdoor': 'Price depends on the size you need.',
+}
+FIXED = {'louvre-panel', 'custom-smoker'}   # standard items with one set price
+for _p in PRODUCTS:
+    if _p['unit'] == 'from':
+        _p['unit'] = 'each'
+    _p['from'] = _p['id'] not in FIXED
+    _p['basis'] = BASIS[_p['type']] if _p['from'] else 'Standard size, fixed price.'

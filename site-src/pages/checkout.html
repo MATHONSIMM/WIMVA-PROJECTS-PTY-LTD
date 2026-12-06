@@ -22,7 +22,8 @@
         <label class="opt"><input type="radio" name="delivery" value="Delivery only"><span><b>Delivery only</b> You arrange fitting</span></label>
         <label class="opt"><input type="radio" name="delivery" value="Collect"><span><b>Collect</b> From our workshop</span></label>
       </fieldset>
-      <label class="field"><span>Notes <i>(sizes, colours, timing)</i></span><textarea name="notes" rows="3"></textarea></label>
+      <label class="field"><span>Sizes and notes <i>(width &times; height or length, colours, timing)</i></span><textarea name="notes" rows="3" placeholder="e.g. Window 1800 &times; 1200 mm, anthracite. Patio area 4 m &times; 3 m."></textarea></label>
+      <p class="fine size-note">Prices marked <b>From</b> are starting prices. The final price depends on your sizes and the type you choose. Not sure of your sizes? We can measure on site.</p>
       <label class="consent"><input type="checkbox" name="consent" required> I agree that WIMVA Projects may use these details to contact me about this order.</label>
       <button class="btn btn-gold" type="submit">Send order request {{icon arrow}}</button>
       <p class="form-note" id="checkout-note" role="status"></p>
@@ -30,7 +31,7 @@
     <aside class="summary" aria-label="Order summary">
       <h2>Your order</h2>
       <div id="summary-items"></div>
-      <div class="cart-row total"><span>Estimated total</span><b id="summary-total">R 0</b></div>
+      <div class="cart-row total"><span id="summary-label">Estimated total</span><b id="summary-total">R 0</b></div>
       {{demo}}
       <p class="fine">No payment is taken online. You pay once the order and price are confirmed.</p>
     </aside>

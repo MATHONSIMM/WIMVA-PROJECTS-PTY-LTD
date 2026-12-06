@@ -20,7 +20,7 @@
   var add = function (p, n) {
     var it = find(p.id);
     if (it) it.qty = Math.min(99, it.qty + (n || 1));
-    else cart.push({ id: p.id, name: p.name, price: p.price, unit: p.unit, img: p.thumb || p.img, qty: n || 1, stock: p.stock });
+    else cart.push({ id: p.id, name: p.name, price: p.price, unit: p.unit, from: !!p.from, img: p.thumb || p.img, qty: n || 1, stock: p.stock });
     save();
   };
   var setQty = function (id, q) {
@@ -79,13 +79,13 @@
         return '<div class="cart-item">' +
           '<img src="' + esc(it.img) + '" alt="" width="72" height="72" loading="lazy">' +
           '<div class="ci-body"><p class="ci-name">' + esc(it.name) + '</p>' +
-          '<p class="ci-price">' + fmt(it.price) + unitLabel(it.unit) + (it.stock === 'out' ? ' <span class="ci-tag">Built to order</span>' : '') + '</p>' +
+          '<p class="ci-price">' + (it.from ? 'From ' : '') + fmt(it.price) + unitLabel(it.unit) + (it.stock === 'out' ? ' <span class="ci-tag">Built to order</span>' : '') + '</p>' +
           stepper(it.id, it.qty, true) + '</div>' +
-          '<div class="ci-side"><b>' + fmt(it.price * it.qty) + '</b><button type="button" class="ci-remove" data-remove="' + esc(it.id) + '" aria-label="Remove ' + esc(it.name) + '">' + icon(I.trash) + '</button></div>' +
+          '<div class="ci-side"><b>' + (it.from ? '<small>from</small> ' : '') + fmt(it.price * it.qty) + '</b><button type="button" class="ci-remove" data-remove="' + esc(it.id) + '" aria-label="Remove ' + esc(it.name) + '">' + icon(I.trash) + '</button></div>' +
           '</div>';
       }).join('');
     }
-    var st = document.getElementById('cart-subtotal'); if (st) st.textContent = fmt(total());
+    var st = document.getElementById('cart-subtotal'); if (st) st.textContent = (cart.some(function (x) { return x.from; }) ? 'From ' : '') + fmt(total());
     var co = drawer && drawer.querySelector('.cart-checkout');
     if (co) co.classList.toggle('is-disabled', !cart.length);
   };
@@ -202,8 +202,8 @@
       document.getElementById('quick-name').textContent = p.name;
       document.getElementById('quick-desc').textContent = p.desc;
       document.getElementById('quick-stock').innerHTML = p.stock === 'in' ? '<span class="badge in">In stock</span>' : '<span class="badge out">Out of stock</span> We build it to order, usually in 2 to 3 weeks.';
-      document.getElementById('quick-price').innerHTML = (p.unit === 'from' ? 'from ' : '') + '<b>' + fmt(p.price) + '</b>' + (p.unit === 'per metre' ? ' <small>/ metre</small>' : '');
-      document.getElementById('quick-note').textContent = (data.demo ? 'Demo price for display. ' : '') + (p.unit === 'from' ? 'Final price depends on your sizes.' : 'Final price confirmed with your order.');
+      document.getElementById('quick-price').innerHTML = (p.from ? '<span class="from">From</span> ' : '') + '<b>' + fmt(p.price) + '</b>' + (p.unit === 'per metre' ? ' <small>/ metre</small>' : '');
+      document.getElementById('quick-note').textContent = p.basis + (p.from ? ' We measure on site and confirm the final price in your quote.' : '') + (data.demo ? ' Demo price for display.' : '');
       document.getElementById('quick-actions').innerHTML = actionsHtml(p);
       dlg.showModal();
     });
@@ -220,9 +220,11 @@
     if (!cart.length) box.innerHTML = '<p class="cart-empty-sm">Your cart is empty. <a href="shop.html">Go to the shop</a>.</p>';
     else box.innerHTML = cart.map(function (it) {
       return '<div class="s-item"><img src="' + esc(it.img) + '" alt="" width="56" height="56"><div><p class="ci-name">' + esc(it.name) + '</p>' +
-        stepper(it.id, it.qty, true) + '</div><b>' + fmt(it.qty * it.price) + '</b></div>';
+        stepper(it.id, it.qty, true) + '</div><b>' + (it.from ? '<small>from</small> ' : '') + fmt(it.qty * it.price) + '</b></div>';
     }).join('');
-    document.getElementById('summary-total').textContent = fmt(total());
+    var anyFrom = cart.some(function (x) { return x.from; });
+    document.getElementById('summary-total').textContent = (anyFrom ? 'From ' : '') + fmt(total());
+    var sl = document.getElementById('summary-label'); if (sl) sl.textContent = anyFrom ? 'Estimated total (starting price)' : 'Total';
   };
 
   // header: show the signed-in customer's initial on the account button

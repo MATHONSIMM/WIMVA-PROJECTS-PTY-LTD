@@ -149,14 +149,15 @@ def shop_grid():
     cards = []
     for i, p in enumerate(catalogue.PRODUCTS):
         stock = '<span class="badge in">In stock</span>' if p['stock'] == 'in' else '<span class="badge out">Built to order</span>'
-        unit = {'from': 'from ', 'each': '', 'per metre': ''}[p['unit']]
-        suffix = {'per metre': ' <small>/ metre</small>', 'each': '', 'from': ''}[p['unit']]
+        unit = '<span class="from">From</span> ' if p['from'] else ''
+        suffix = ' <small>/ metre</small>' if p['unit'] == 'per metre' else ''
         cards.append(f'''<article class="p-card" data-id="{p['id']}" data-name="{html.escape(p['name'].lower())}" data-type="{p['type']}" data-price="{p['price']}" data-stock="{p['stock']}" data-added="{p['added']}" data-order="{i}">
   <button type="button" class="p-media" data-quick aria-label="Quick view: {html.escape(p['name'])}">{img(p['img'], '(min-width: 1200px) 280px, (min-width: 700px) 30vw, 46vw')}{stock}</button>
   <div class="p-body">
     <p class="p-type">{types[p['type']]}</p>
     <h3 class="p-name"><button type="button" data-quick>{html.escape(p['name'])}</button></h3>
     <p class="p-price">{unit}<b>{rand(p['price'])}</b>{suffix}</p>
+    <p class="p-basis">{'Depends on size and type' if p['from'] else 'Fixed price'}</p>
     <div class="p-actions" data-actions></div>
   </div>
 </article>''')
@@ -306,7 +307,7 @@ def page(name, meta, body):
   <div class="cart-items" id="cart-items"></div>
   <div class="cart-foot">
     <div class="cart-row"><span>Subtotal</span><b id="cart-subtotal">R 0</b></div>
-    <p class="cart-note">{'Demo prices for display. ' if catalogue.DEMO_PRICES else ''}Delivery and installation are quoted with your order.</p>
+    <p class="cart-note">{'Demo prices for display. ' if catalogue.DEMO_PRICES else ''}“From” prices depend on your sizes. Delivery and installation are quoted with your order.</p>
     <a class="btn btn-gold cart-checkout" href="checkout.html">Checkout {icon('arrow')}</a>
     <a class="cart-shop" href="shop.html">Continue shopping</a>
   </div>

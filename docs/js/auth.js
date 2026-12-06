@@ -73,7 +73,7 @@ function renderOrders(u) {
   if (!list.length) { box.innerHTML = '<p class="muted">No order requests yet. When you check out, they show up here.</p>'; return; }
   box.innerHTML = list.slice().reverse().map((o) => `
     <details class="order">
-      <summary><b>${esc(o.number)}</b><span>${new Date(o.date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' })}</span><span>${o.items.reduce((a, b) => a + b.qty, 0)} items</span><b>${window.WimvaCart.fmt(o.total)}</b><span class="badge out">Sent</span></summary>
+      <summary><b>${esc(o.number)}</b><span>${new Date(o.date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' })}</span><span>${o.items.reduce((a, b) => a + b.qty, 0)} items</span><b>${o.items.some((i) => i.from) ? 'from ' : ''}${window.WimvaCart.fmt(o.total)}</b><span class="badge out">Sent</span></summary>
       <ul>${o.items.map((i) => `<li><span>${i.qty} × ${esc(i.name)}</span><span>${window.WimvaCart.fmt(i.qty * i.price)}</span></li>`).join('')}</ul>
       <p class="fine">${esc(o.delivery)} · ${esc(o.address)}</p>
     </details>`).join('');
@@ -173,12 +173,13 @@ if ($('checkout-form')) {
     const now = new Date();
     const number = 'WV-' + now.toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const order = { number, date: now.toISOString(), name: d.name, email: d.email, phone: d.phone, address: d.address, delivery: d.delivery, notes: d.notes || '',
-      items: items.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, unit: i.unit })), total: window.WimvaCart.total() };
+      items: items.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, unit: i.unit, from: !!i.from })), total: window.WimvaCart.total() };
+    const anyFrom = order.items.some((i) => i.from);
     const orders = getJSON(ORDERS_KEY, []); orders.push(order); setJSON(ORDERS_KEY, orders);
 
     const lines = [`Hi Wilfred, I would like to place an order. Order ${number}`, ''];
-    order.items.forEach((i) => lines.push(`${i.qty} x ${i.name}${i.unit === 'per metre' ? ' (metres)' : ''} - ${window.WimvaCart.fmt(i.qty * i.price)}`));
-    lines.push('', `Estimated total: ${window.WimvaCart.fmt(order.total)}`, `${order.delivery}`, `Name: ${order.name}`, `Phone: ${order.phone}`, `Email: ${order.email}`, `Address: ${order.address}`);
+    order.items.forEach((i) => lines.push(`${i.qty} x ${i.name}${i.unit === 'per metre' ? ' (metres)' : ''} - ${i.from ? 'from ' : ''}${window.WimvaCart.fmt(i.qty * i.price)}`));
+    lines.push('', `Estimated total: ${anyFrom ? 'from ' : ''}${window.WimvaCart.fmt(order.total)}${anyFrom ? ' (final price after measuring)' : ''}`, `${order.delivery}`, `Name: ${order.name}`, `Phone: ${order.phone}`, `Email: ${order.email}`, `Address: ${order.address}`);
     if (order.notes) lines.push(`Notes: ${order.notes}`);
     const wa = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(lines.join('\n'));
 
