@@ -1,0 +1,244 @@
+"""Build the WIMVA website into docs/.
+
+Every page gets the same static header and footer (no JavaScript injection),
+so the footer always sits at the bottom and nothing depends on scripts to show.
+
+Page bodies live in site-src/pages/<name>.html. The first line is a comment
+holding JSON meta: {"title": ..., "description": ..., "nav": ..., "h1": ...}
+Tokens you can use inside a page body:
+  {{img slug|sizes|class|alt}}   responsive WebP image from docs/img (alt defaults to the photo title)
+  {{icon name}}                  inline SVG icon
+  {{wa Text for the message}}    WhatsApp link with a prefilled message
+  {{gallery}}                    the full project gallery, generated from images.json
+Run: python3 site-src/build.py   (after python3 site-src/images.py when photos change)
+"""
+import html, json, os, re, datetime
+from urllib.parse import quote
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.join(os.path.dirname(HERE), 'docs')
+SITE = 'https://mathonsimm.github.io/wimva-projects-pty-ltd/'
+PHONE, PHONE_INTL, EMAIL = '065 649 9256', '27656499256', 'enquiries@wimvaprojects.co.za'
+# Paste your Formspree form ID here (e.g. 'xayzabcd') to receive contact-form emails.
+# While it is empty the form opens WhatsApp with the message filled in instead.
+FORMSPREE_ID = ''
+
+IMAGES = {o['slug']: o for o in json.load(open(os.path.join(HERE, 'images.json')))}
+
+# Photos kept off the gallery: phone-screen leftovers, near-duplicates, product renders,
+# and a few pictures whose origin should be confirmed before showing them as WIMVA work.
+GALLERY_EXCLUDE = {
+    'dark-bronze-aluminium-bifold-door-4-panel-residential-exterior',       # same door as the 1600px photo, has a phone button on it
+    'anthracite-aluminium-top-hung-window-duplicate-angle-wimva',
+    'anthracite-aluminium-door-installation-brick-wall-construction-site-wimva',  # phone button on the photo
+    'black-steel-louvre-carport-pergola-arabic-modern-residential-completed',  # confirm origin
+    'steel-laser-cut-geometric-gate-pergola-under-construction-arabic-villa',  # confirm origin
+    'exposed-steel-beam-ceiling-industrial-interior-pendant-lights',          # confirm origin
+    'exterior-water-feature-stone-wall-glass-basin-residential',               # confirm origin
+}
+CATS = [('aluminium', 'Aluminium windows & doors'), ('stairs', 'Glass balustrades & stairs'),
+        ('steel', 'Steel & welding'), ('outdoor', 'Patios & roofs')]
+
+NAV = [('index', 'index.html', 'Home'), ('about', 'about.html', 'About'), ('services', 'services.html', 'Services'),
+       ('gallery', 'gallery.html', 'Projects'), ('shop', 'shop.html', 'Products'), ('contact', 'contact.html', 'Contact')]
+
+ICONS = {
+    'phone': '<path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
+    'mail': '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',
+    'pin': '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+    'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'prev': '<path d="M15 5l-7 7 7 7"/>',
+    'next': '<path d="M9 5l7 7-7 7"/>',
+    'close': '<path d="M6 6l12 12M18 6 6 18"/>',
+    'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'pause': '<path d="M9 6v12M15 6v12"/>',
+    'play': '<path d="M8 5v14l11-7Z"/>',
+    'whatsapp': '<path d="M4 20l1.3-4A8 8 0 1 1 8.3 19Z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.6.2a8.6 8.6 0 0 1-4.6-4.4c-.4-1-.3-2 .1-2.9Z"/>',
+}
+
+def icon(name, cls='ic'):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+def wa(text):
+    return f'https://wa.me/{PHONE_INTL}?text={quote(text)}'
+
+def img(slug, sizes='100vw', cls='', alt=None, eager=False, extra=''):
+    o = IMAGES[slug]
+    srcset = ', '.join(f'img/{slug}-{w}.webp {w}w' for w in o['widths'])
+    mid = next((w for w in o['widths'] if w >= 800), o['widths'][-1])
+    alt = o['title'] if alt is None else alt
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ''
+    return (f'<img{c} src="img/{slug}-{mid}.webp" srcset="{srcset}" sizes="{sizes}" width="{o["w"]}" height="{o["h"]}" '
+            f'alt="{html.escape(alt)}" {load}{extra}>')
+
+NOUNS = {'window', 'windows', 'door', 'doors', 'staircase', 'balustrade', 'carport', 'enclosure', 'skylight', 'canopy',
+         'frame', 'frames', 'railing', 'stairs', 'pergola', 'panel', 'unit', 'landing'}
+
+def caption(o):
+    """Short, human caption from the descriptive file name."""
+    words = o['title'].split()
+    for k, w in enumerate(words):
+        if w.lower() in NOUNS:
+            words = words[:max(k + 1, 2)]; break
+    text = ' '.join(words)
+    if any(x in o['slug'] for x in ('under-construction', 'prepped', 'fabrication', 'formwork')):
+        text += ', in progress'
+    return text
+
+def gallery():
+    items = [o for o in IMAGES.values() if o['cat'] in dict(CATS) and o['slug'] not in GALLERY_EXCLUDE]
+    order = {c: i for i, (c, _) in enumerate(CATS)}
+    items.sort(key=lambda o: (order[o['cat']], -o['w']))
+    chips = ['<button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All <span>' + str(len(items)) + '</span></button>']
+    for c, label in CATS:
+        n = sum(o['cat'] == c for o in items)
+        chips.append(f'<button type="button" class="chip" data-filter="{c}" aria-pressed="false">{label} <span>{n}</span></button>')
+    cards = []
+    for o in items:
+        big = o['widths'][-1]
+        cards.append(f'<figure class="g-item" data-cat="{o["cat"]}"><a href="img/{o["slug"]}-{big}.webp" data-w="{o["w"]}" data-h="{o["h"]}">'
+                     f'{img(o["slug"], "(min-width: 1100px) 340px, (min-width: 700px) 45vw, 92vw")}</a>'
+                     f'<figcaption>{html.escape(caption(o))}</figcaption></figure>')
+    return (f'<div class="chips" role="group" aria-label="Filter projects">{"".join(chips)}</div>'
+            f'<div class="g-grid" id="gallery">{"".join(cards)}</div>')
+
+def header(active):
+    links = ''.join(f'<li><a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a></li>' for key, href, label in NAV)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html" aria-label="WIMVA Projects home"><img src="images/Logo.png" width="372" height="170" alt="WIMVA Projects (Pty) Ltd"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>{links}</ul>
+      <a class="nav-phone" href="tel:+{PHONE_INTL}">{icon('phone')} {PHONE}</a>
+    </nav>
+    <a class="btn btn-gold head-cta" href="contact.html">Get a quote</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{icon('menu')}<span class="sr">Menu</span></button>
+  </div>
+</header>'''
+
+def footer():
+    year = datetime.date.today().year
+    return f'''<section class="cta-band">
+  <div class="wrap cta-row">
+    <p class="cta-line">Let&rsquo;s build something<br>that works.</p>
+    <div class="cta-actions">
+      <a class="btn btn-gold" href="contact.html">Request a quote {icon('arrow')}</a>
+      <a class="btn btn-line-light" href="{wa('Hi Wilfred, I would like a quote from WIMVA Projects.')}">{icon('whatsapp')} WhatsApp Wilfred</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="images/Logo.png" width="372" height="170" alt="WIMVA Projects (Pty) Ltd" loading="lazy">
+      <p>Furniture, carpentry, welding, aluminium and glass, renovations and building work. Made to specification, supplied and installed across Gauteng.</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Pages</h2>
+      <ul class="foot-list">{''.join(f'<li><a href="{h}">{l}</a></li>' for _, h, l in NAV)}</ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Talk to Wilfred</h2>
+      <ul class="foot-list foot-contact">
+        <li><a href="tel:+{PHONE_INTL}">{icon('phone')} {PHONE}</a></li>
+        <li><a href="{wa('Hi Wilfred, I have a question for WIMVA Projects.')}">{icon('whatsapp')} WhatsApp</a></li>
+        <li><a href="mailto:{EMAIL}">{icon('mail')} {EMAIL}</a></li>
+        <li>{icon('pin')} Gauteng, South Africa</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Hours</h2>
+      <dl class="hours"><dt>Mon&ndash;Fri</dt><dd>07:30&ndash;17:00</dd><dt>Saturday</dt><dd>08:00&ndash;13:00</dd><dt>Sunday</dt><dd>Closed</dd></dl>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>&copy; {year} WIMVA Projects (Pty) Ltd</span><span>Building. Creating. Transforming.</span></div>
+</footer>'''
+
+LD = {
+    '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': 'WIMVA Projects (Pty) Ltd',
+    'url': SITE, 'telephone': '+' + PHONE_INTL, 'email': EMAIL, 'image': SITE + 'img/patio-enclosure-og.jpg',
+    'logo': SITE + 'images/Logo.png', 'areaServed': 'Gauteng, South Africa',
+    'address': {'@type': 'PostalAddress', 'addressRegion': 'Gauteng', 'addressCountry': 'ZA'},
+    'openingHoursSpecification': [
+        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '07:30', 'closes': '17:00'},
+        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '08:00', 'closes': '13:00'}],
+}
+
+def page(name, meta, body):
+    canon = SITE + ('' if name == 'index' else name + '.html')
+    ld = f'<script type="application/ld+json">{json.dumps(LD)}</script>' if name in ('index', 'contact') else ''
+    preload = ''
+    m = re.search(r'<img[^>]*fetchpriority="high"[^>]*srcset="([^"]+)"[^>]*sizes="([^"]+)"', body)
+    if m:
+        preload = f'<link rel="preload" as="image" imagesrcset="{m.group(1)}" imagesizes="{m.group(2)}">'
+    robots = '<meta name="robots" content="noindex">' if name == '404' else ''
+    return f'''<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(meta['title'])}</title>
+<meta name="description" content="{html.escape(meta['description'])}">
+{robots}<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WIMVA Projects">
+<meta property="og:title" content="{html.escape(meta['title'])}"><meta property="og:description" content="{html.escape(meta['description'])}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}img/patio-enclosure-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B2B5E">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{preload}<link rel="stylesheet" href="css/wimva.css?v={VERSION}">
+{ld}
+</head>
+<body class="pg-{name}">
+{header(meta.get('nav', name))}
+<main id="main">
+{body}
+</main>
+{footer()}
+<script src="js/wimva.js?v={VERSION}" defer></script>
+</body>
+</html>
+'''
+
+VERSION = datetime.datetime.now().strftime('%Y%m%d%H%M')
+
+def render_tokens(body):
+    def rep(m):
+        kind, arg = m.group(1), (m.group(2) or '').strip()
+        if kind == 'icon': return icon(arg)
+        if kind == 'wa': return wa(arg)
+        if kind == 'gallery': return gallery()
+        if kind == 'formspree': return f'https://formspree.io/f/{FORMSPREE_ID}' if FORMSPREE_ID else ''
+        if kind in ('img', 'imgeager'):
+            parts = arg.split('|') + ['', '', '']
+            return img(parts[0].strip(), parts[1].strip() or '100vw', parts[2].strip(), parts[3].strip() or None, eager=(kind == 'imgeager'))
+        raise ValueError(kind)
+    body = re.sub(r'\{\{(imgeager|img|icon|wa|gallery|formspree)\s*([^}]*)\}\}', rep, body)
+    for k, v in {'PHONE': PHONE, 'PHONE_INTL': PHONE_INTL, 'EMAIL': EMAIL}.items():
+        body = body.replace('%' + k + '%', v)
+    return body
+
+def main():
+    pages_dir = os.path.join(HERE, 'pages')
+    built = []
+    for fn in sorted(os.listdir(pages_dir)):
+        if not fn.endswith('.html'): continue
+        name = fn[:-5]
+        raw = open(os.path.join(pages_dir, fn), encoding='utf-8').read()
+        m = re.match(r'<!--\s*(\{.*?\})\s*-->\s*', raw, re.S)
+        meta = json.loads(m.group(1))
+        out = page(name, meta, render_tokens(raw[m.end():]))
+        open(os.path.join(DOCS, fn), 'w', encoding='utf-8').write(out)
+        built.append(name)
+    urls = ''.join(f'<url><loc>{SITE}{"" if n == "index" else n + ".html"}</loc></url>' for n in built if n != '404')
+    open(os.path.join(DOCS, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    open(os.path.join(DOCS, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+    print('built', built)
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,45 @@
+<!-- {"title": "Contact WIMVA Projects | Get a Quote in Gauteng", "description": "Call or WhatsApp Wilfred on 065 649 9256, email enquiries@wimvaprojects.co.za, or send your job details for a quote from WIMVA Projects in Gauteng.", "nav": "contact"} -->
+<section class="page-head">
+  <div class="wrap page-head-grid">
+    <div>
+      <p class="kicker">Contact</p>
+      <h1>Tell us about the job.</h1>
+    </div>
+    <p class="page-lede">The more you can tell us (sizes, photos, where it is) the quicker we can price it. Wilfred usually replies the same working day.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap contact-grid">
+    <form class="form" id="quote-form" action="{{formspree}}" method="POST" data-wa="%PHONE_INTL%">
+      <div class="field-row">
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label class="field"><span>Email <i>(optional)</i></span><input name="email" type="email" autocomplete="email"></label>
+      <div class="field-row">
+        <label class="field"><span>What do you need?</span>
+          <select name="service" required>
+            <option value="">Choose one</option>
+            <option>Aluminium windows or doors</option><option>Glass balustrade or staircase</option><option>Welding or steel work</option><option>Carport, patio or roof</option><option>Furniture or cabinetry</option><option>Carpentry</option><option>Renovation or repairs</option><option>Building work</option><option>Custom-built smoker</option><option>Something else</option>
+          </select>
+        </label>
+        <label class="field"><span>Area <i>(suburb or town)</i></span><input name="area" autocomplete="address-level2"></label>
+      </div>
+      <label class="field"><span>Details</span><textarea name="message" rows="5" placeholder="Sizes, materials, when you need it" required></textarea></label>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="consent" required> I agree that WIMVA Projects may use these details to contact me about this request.</label>
+      <button class="btn btn-gold" type="submit">Send request {{icon arrow}}</button>
+      <p class="form-note" role="status"></p>
+    </form>
+
+    <aside class="contact-card">
+      <h2>Talk to Wilfred</h2>
+      <a class="c-line" href="tel:+%PHONE_INTL%">{{icon phone}}<span><b>%PHONE%</b> Call</span></a>
+      <a class="c-line" href="{{wa Hi Wilfred, I would like a quote from WIMVA Projects.}}">{{icon whatsapp}}<span><b>WhatsApp</b> Send photos of the job</span></a>
+      <a class="c-line" href="mailto:%EMAIL%">{{icon mail}}<span><b>%EMAIL%</b> Email</span></a>
+      <div class="c-line">{{icon pin}}<span><b>Gauteng</b> We travel to site</span></div>
+      <div class="c-line">{{icon clock}}<span><b>Mon&ndash;Fri 07:30&ndash;17:00</b> Sat 08:00&ndash;13:00</span></div>
+    </aside>
+  </div>
+</section>

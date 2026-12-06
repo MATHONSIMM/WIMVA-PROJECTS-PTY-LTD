@@ -1,295 +1,177 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-ZA">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WIMVA Projects (Pty) Ltd – Custom Fabrication &amp; Construction Gauteng</title>
-<meta name="description" content="WIMVA Projects offers custom furniture, aluminium windows, glass balustrades, welding, patio enclosures and building renovations across Gauteng. Free site visit – call 065 649 9256.">
-<link rel="icon" type="image/png" href="images/Logo.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WIMVA Projects | Aluminium, Steel, Glass &amp; Building Work in Gauteng</title>
+<meta name="description" content="WIMVA Projects makes and installs aluminium windows and doors, glass balustrades, steel structures, furniture and cabinetry, and handles renovations and building work in Gauteng.">
+<link rel="canonical" href="https://mathonsimm.github.io/wimva-projects-pty-ltd/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WIMVA Projects">
+<meta property="og:title" content="WIMVA Projects | Aluminium, Steel, Glass &amp; Building Work in Gauteng"><meta property="og:description" content="WIMVA Projects makes and installs aluminium windows and doors, glass balustrades, steel structures, furniture and cabinetry, and handles renovations and building work in Gauteng.">
+<meta property="og:url" content="https://mathonsimm.github.io/wimva-projects-pty-ltd/"><meta property="og:image" content="https://mathonsimm.github.io/wimva-projects-pty-ltd/img/patio-enclosure-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B2B5E">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/wimva.css?v=202612061930">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "WIMVA Projects (Pty) Ltd", "url": "https://mathonsimm.github.io/wimva-projects-pty-ltd/", "telephone": "+27656499256", "email": "enquiries@wimvaprojects.co.za", "image": "https://mathonsimm.github.io/wimva-projects-pty-ltd/img/patio-enclosure-og.jpg", "logo": "https://mathonsimm.github.io/wimva-projects-pty-ltd/images/Logo.png", "areaServed": "Gauteng, South Africa", "address": {"@type": "PostalAddress", "addressRegion": "Gauteng", "addressCountry": "ZA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"}]}</script>
 </head>
-<body>
-<script src="js/layout.js" data-root="./" data-page="home"></script>
-
-<!-- HERO SLIDESHOW -->
-<section class="hero-slideshow" id="hero">
-  <div class="slides-wrapper" id="slidesWrapper">
-    <div class="hero-slide active" style="background-image:url('images/main-building.jpg')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Trusted in Gauteng</span>
-        <h1>Built to Last,<br>Crafted to Impress</h1>
-        <p>Premium fabrication and construction services — from bespoke furniture to full building renovations.</p>
-        <div class="hero-actions">
-          <a href="contact.html" class="btn-hero-primary">Get a Free Quote</a>
-          <a href="services.html" class="btn-hero-secondary">Explore Services</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-slide" style="background-image:url('images/furniture-manufacturing.jpg')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Custom Manufacturing</span>
-        <h1>Furniture &amp;<br>Cabinetry Experts</h1>
-        <p>Handcrafted wardrobes, kitchen cabinets and office furniture tailored to your exact specifications.</p>
-        <div class="hero-actions">
-          <a href="services.html#furniture" class="btn-hero-primary">View Service</a>
-          <a href="gallery.html" class="btn-hero-secondary">See Our Work</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-slide" style="background-image:url('images/welding-metal-fabrication.jpg')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Metalwork &amp; Fabrication</span>
-        <h1>Steel Structures<br>Built Right</h1>
-        <p>Professional welding, steel doors, gates, staircases and bespoke metal fabrication.</p>
-        <div class="hero-actions">
-          <a href="services.html#welding" class="btn-hero-primary">View Service</a>
-          <a href="contact.html" class="btn-hero-secondary">Call Wilfred</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-slide" style="background-image:url('images/building-construction.jpg')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Building &amp; Renovations</span>
-        <h1>Transform Your<br>Space Today</h1>
-        <p>Complete building renovations, extensions and property improvements across Gauteng.</p>
-        <div class="hero-actions">
-          <a href="services.html#renovations" class="btn-hero-primary">View Service</a>
-          <a href="gallery.html" class="btn-hero-secondary">See Projects</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-slide" style="background-image:url('images/carpentry-woodwork.jpg')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Carpentry &amp; Woodwork</span>
-        <h1>Precision Carpentry<br>Every Time</h1>
-        <p>Skilled carpentry including patio enclosures, wooden decking and bespoke joinery solutions.</p>
-        <div class="hero-actions">
-          <a href="services.html#patio" class="btn-hero-primary">View Service</a>
-          <a href="contact.html" class="btn-hero-secondary">Free Consultation</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-slide" style="background-image:url('images/renovations-property-improvements.jpg')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Property Improvements</span>
-        <h1>Your Property,<br>Elevated</h1>
-        <p>End-to-end property improvement services — plan, build and finish to the highest standard.</p>
-        <div class="hero-actions">
-          <a href="services.html#renovations" class="btn-hero-primary">View Service</a>
-          <a href="contact.html" class="btn-hero-secondary">Get a Quote</a>
-        </div>
-      </div>
-    </div>
+<body class="pg-index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html" aria-label="WIMVA Projects home"><img src="images/Logo.png" width="372" height="170" alt="WIMVA Projects (Pty) Ltd"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Projects</a></li><li><a href="shop.html">Products</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <a class="nav-phone" href="tel:+27656499256"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg> 065 649 9256</a>
+    </nav>
+    <a class="btn btn-gold head-cta" href="contact.html">Get a quote</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Menu</span></button>
   </div>
-  <button class="slide-btn slide-prev" id="slidePrev" aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button>
-  <button class="slide-btn slide-next" id="slideNext" aria-label="Next slide"><i class="bi bi-chevron-right"></i></button>
-  <div class="slide-dots" id="slideDots">
-    <button class="dot active" data-index="0" aria-label="Slide 1"></button>
-    <button class="dot" data-index="1" aria-label="Slide 2"></button>
-    <button class="dot" data-index="2" aria-label="Slide 3"></button>
-    <button class="dot" data-index="3" aria-label="Slide 4"></button>
-    <button class="dot" data-index="4" aria-label="Slide 5"></button>
-    <button class="dot" data-index="5" aria-label="Slide 6"></button>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">WIMVA Projects (Pty) Ltd &middot; Gauteng</p>
+    <h1 class="hero-title">Building.<br>Creating.<br><span>Transforming.</span></h1>
+    <p class="hero-lede">One team for the things a property needs made, fitted or fixed: aluminium windows and doors, glass balustrades, steelwork, cabinetry, renovations and building work. Measured on site, made to your specification, installed by the people who made it.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="contact.html">Get a quote <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-line-light" href="gallery.html">See our work</a>
+    </div>
+    <ul class="hero-facts">
+      <li><b>Made to spec</b><span>Your sizes, materials and finish</span></li>
+      <li><b>Supply &amp; install</b><span>One point of contact</span></li>
+      <li><b>Scope agreed first</b><span>Price and lead time before work starts</span></li>
+    </ul>
   </div>
-</section>
-
-<!-- STATS STRIP -->
-<section class="stats-strip">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat-item reveal">
-        <span class="stat-number">10+</span>
-        <span class="stat-label">Years Experience</span>
+  <div class="hero-media" data-slider aria-roledescription="carousel" aria-label="Recent WIMVA projects">
+    <div class="slides">
+      <figure class="slide is-on" data-cap="Panoramic 5-pane window, fitted on site"><img class="slide-img" src="img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-800.webp" srcset="img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-480.webp 480w, img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-800.webp 800w, img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-1200.webp 1200w, img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-1600.webp 1600w" sizes="(min-width: 1000px) 48vw, 125vw" width="1600" height="1600" alt="WIMVA installer fitting a five-pane anthracite aluminium panoramic window" fetchpriority="high"></figure>
+      <figure class="slide" data-cap="Aluminium and glass patio enclosure"><img class="slide-img" src="img/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa-800.webp" srcset="img/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa-480.webp 480w, img/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa-800.webp 800w, img/anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa-1200.webp 1200w" sizes="(min-width: 1000px) 48vw, 125vw" width="1200" height="1600" alt="Completed anthracite aluminium and glass lean-to patio enclosure at dusk" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-cap="Stainless balustrade, welded in place"><img class="slide-img" src="img/welder-installing-stainless-steel-balustrade-railing-sparks-indoor-800.webp" srcset="img/welder-installing-stainless-steel-balustrade-railing-sparks-indoor-480.webp 480w, img/welder-installing-stainless-steel-balustrade-railing-sparks-indoor-800.webp 800w, img/welder-installing-stainless-steel-balustrade-railing-sparks-indoor-1086.webp 1086w" sizes="(min-width: 1000px) 48vw, 125vw" width="1086" height="1217" alt="Welder installing a stainless steel balustrade with sparks flying" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-cap="Steel carport ready for solar panels"><img class="slide-img" src="img/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb-800.webp" srcset="img/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb-480.webp 480w, img/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb-800.webp 800w, img/steel-carport-corrugated-roof-solar-panels-residential-sa-suburb-1200.webp 1200w" sizes="(min-width: 1000px) 48vw, 125vw" width="1200" height="1600" alt="Steel carport with corrugated roof and solar panels at a Gauteng home" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-cap="Bi-fold door with frosted glass"><img class="slide-img" src="img/black-aluminium-bifold-door-4-panel-frosted-glass-brick-wall-installation-800.webp" srcset="img/black-aluminium-bifold-door-4-panel-frosted-glass-brick-wall-installation-480.webp 480w, img/black-aluminium-bifold-door-4-panel-frosted-glass-brick-wall-installation-800.webp 800w, img/black-aluminium-bifold-door-4-panel-frosted-glass-brick-wall-installation-1200.webp 1200w" sizes="(min-width: 1000px) 48vw, 125vw" width="1200" height="1600" alt="Black aluminium four-panel bi-fold door with frosted glass in a brick wall" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="slide-bar">
+      <p class="slide-cap" aria-live="polite">Panoramic 5-pane window, fitted on site</p>
+      <div class="slide-ctl">
+        <span class="slide-count"><b>01</b> / 05</span>
+        <button type="button" class="ctl" data-prev aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="ctl" data-toggle aria-label="Pause slideshow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+        <button type="button" class="ctl" data-next aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="stat-item reveal">
-        <span class="stat-number">200+</span>
-        <span class="stat-label">Projects Completed</span>
-      </div>
-      <div class="stat-item reveal">
-        <span class="stat-number">7</span>
-        <span class="stat-label">Service Specialities</span>
-      </div>
-      <div class="stat-item reveal">
-        <span class="stat-number">100%</span>
-        <span class="stat-label">Client Focused</span>
-      </div>
+      <span class="slide-progress" aria-hidden="true"><i></i></span>
     </div>
   </div>
 </section>
 
-<!-- SERVICES OVERVIEW -->
-<section class="services-section section-light" id="services">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">What We Do</span>
-      <h2 class="section-title">Our Services</h2>
-      <p class="section-sub">From concept to completion — we build, fabricate and install to the highest standard.</p>
-    </div>
-    <div class="services-grid">
-      <a href="services.html#furniture" class="service-card reveal">
-        <div class="service-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
-        <h3>Furniture &amp; Cabinetry</h3>
-        <p>Custom wardrobes, kitchen cabinets, office furniture and built-in solutions.</p>
-        <span class="service-link">Learn More <i class="bi bi-arrow-right"></i></span>
-      </a>
-      <a href="services.html#aluminium" class="service-card reveal">
-        <div class="service-icon"><i class="bi bi-window-fullscreen"></i></div>
-        <h3>Aluminium Windows &amp; Doors</h3>
-        <p>Energy-efficient aluminium frames, sliding doors, shopfronts and curtain walls.</p>
-        <span class="service-link">Learn More <i class="bi bi-arrow-right"></i></span>
-      </a>
-      <a href="services.html#balustrades" class="service-card reveal">
-        <div class="service-icon"><i class="bi bi-layers-fill"></i></div>
-        <h3>Glass Balustrades</h3>
-        <p>Frameless and semi-frameless glass balustrades, staircases and handrails.</p>
-        <span class="service-link">Learn More <i class="bi bi-arrow-right"></i></span>
-      </a>
-      <a href="services.html#welding" class="service-card reveal">
-        <div class="service-icon"><i class="bi bi-tools"></i></div>
-        <h3>Welding &amp; Metal Fabrication</h3>
-        <p>Steel doors, gates, burglar bars, staircases and bespoke metal structures.</p>
-        <span class="service-link">Learn More <i class="bi bi-arrow-right"></i></span>
-      </a>
-      <a href="services.html#renovations" class="service-card reveal">
-        <div class="service-icon"><i class="bi bi-buildings-fill"></i></div>
-        <h3>Building &amp; Renovations</h3>
-        <p>Complete renovations, extensions, tiling, plastering and property improvements.</p>
-        <span class="service-link">Learn More <i class="bi bi-arrow-right"></i></span>
-      </a>
-      <a href="services.html#patio" class="service-card reveal">
-        <div class="service-icon"><i class="bi bi-sun-fill"></i></div>
-        <h3>Patio Enclosures &amp; Carpentry</h3>
-        <p>Timber and aluminium patio enclosures, pergolas, decking and woodwork.</p>
-        <span class="service-link">Learn More <i class="bi bi-arrow-right"></i></span>
-      </a>
-    </div>
+<section class="section">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label"><span>01</span> What we do</p>
+      <h2>Eight trades under one roof, so you deal with one person.</h2>
+      <p class="sec-lede">Most jobs touch more than one trade. A new patio needs steel, aluminium and glass; a kitchen needs cabinetry, tiling and the plumbing points in the right place. We plan it as one job.</p>
+    </header>
+    <ol class="trade-list">
+      <li><a href="services.html#aluminium"><span class="n">01</span><b>Aluminium windows &amp; doors</b><em>Top-hung, sliding, pivot, bi-fold and stacking units</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="services.html#glass"><span class="n">02</span><b>Glass balustrades &amp; staircases</b><em>Frameless glass, stainless standoffs, mono-stringer stairs</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="services.html#steel"><span class="n">03</span><b>Welding &amp; metal fabrication</b><em>Gates, burglar bars, frames, railings and repairs</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="services.html#outdoor"><span class="n">04</span><b>Carports, patios &amp; roofs</b><em>Steel carports, glass enclosures, skylights</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="services.html#furniture"><span class="n">05</span><b>Furniture &amp; cabinetry</b><em>Kitchens, wardrobes, office furniture, fitted storage</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="services.html#carpentry"><span class="n">06</span><b>Carpentry &amp; woodwork</b><em>Doors and frames, ceilings, skirting, shelving</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="services.html#renovations"><span class="n">07</span><b>Renovations &amp; maintenance</b><em>Kitchens, bathrooms, tiling, painting, drywall</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="services.html#building"><span class="n">08</span><b>Building &amp; construction</b><em>Houses, extensions, garages, boundary walls</em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ol>
   </div>
 </section>
 
-<!-- WHY WIMVA -->
-<section class="why-section section-dark" id="why">
-  <div class="container">
-    <div class="why-inner">
-      <div class="why-images reveal-left">
-        <div class="why-img-stack">
-          <img src="images/furniture-manufacturing.jpg" alt="Furniture Manufacturing" class="why-img-main">
-          <img src="images/welding-metal-fabrication.jpg" alt="Welding" class="why-img-inset">
-        </div>
+<section class="section section-dark">
+  <div class="wrap">
+    <header class="sec-head sec-head-split">
+      <div>
+        <p class="label"><span>02</span> Recent work</p>
+        <h2>Photographed on site, not borrowed from a catalogue.</h2>
       </div>
-      <div class="why-content reveal-right">
-        <span class="section-tag">Why Choose Us</span>
-        <h2 class="section-title">The WIMVA Difference</h2>
-        <p class="why-lead">We combine skilled tradespeople, quality materials and responsive service to deliver results that exceed expectations — every time.</p>
-        <div class="why-points">
-          <div class="why-point">
-            <div class="why-point-icon"><i class="bi bi-patch-check-fill"></i></div>
-            <div>
-              <h4>Quality Guaranteed</h4>
-              <p>Every project is completed to the highest workmanship standards with premium materials.</p>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-icon"><i class="bi bi-clock-history"></i></div>
-            <div>
-              <h4>On-Time Delivery</h4>
-              <p>We respect your schedule and keep you updated throughout the project lifecycle.</p>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-icon"><i class="bi bi-person-check-fill"></i></div>
-            <div>
-              <h4>Personal Service</h4>
-              <p>Wilfred personally oversees every project to ensure your satisfaction.</p>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-icon"><i class="bi bi-geo-alt-fill"></i></div>
-            <div>
-              <h4>Free Site Visit</h4>
-              <p>No-obligation site visit and detailed quotation across all of Gauteng.</p>
-            </div>
-          </div>
-        </div>
-        <a href="about.html" class="btn-gold mt-3">Learn About Us</a>
-      </div>
+      <a class="link-arrow" href="gallery.html">All projects <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </header>
+    <div class="work-grid">
+      <figure class="w-a"><img src="img/aluminium-folding-stacking-doors-installed-residential-800.webp" srcset="img/aluminium-folding-stacking-doors-installed-residential-480.webp 480w, img/aluminium-folding-stacking-doors-installed-residential-800.webp 800w, img/aluminium-folding-stacking-doors-installed-residential-1200.webp 1200w, img/aluminium-folding-stacking-doors-installed-residential-1600.webp 1600w" sizes="(min-width: 1000px) 50vw, 100vw" width="1600" height="1600" alt="Aluminium folding stacking doors installed residential" loading="lazy" decoding="async"><figcaption><b>Folding stacking doors</b> Residential, Gauteng</figcaption></figure>
+      <figure class="w-b"><img src="img/stainless-steel-horizontal-bar-balustrade-landing-mezzanine-marble-sa-800.webp" srcset="img/stainless-steel-horizontal-bar-balustrade-landing-mezzanine-marble-sa-480.webp 480w, img/stainless-steel-horizontal-bar-balustrade-landing-mezzanine-marble-sa-800.webp 800w, img/stainless-steel-horizontal-bar-balustrade-landing-mezzanine-marble-sa-1200.webp 1200w, img/stainless-steel-horizontal-bar-balustrade-landing-mezzanine-marble-sa-1448.webp 1448w" sizes="(min-width: 1000px) 25vw, 50vw" width="1448" height="1086" alt="Stainless steel horizontal bar balustrade landing mezzanine marble" loading="lazy" decoding="async"><figcaption><b>Stainless bar balustrade</b> Mezzanine landing</figcaption></figure>
+      <figure class="w-c"><img src="img/anthracite-aluminium-corner-bay-window-installed-white-wall-red-fascia-800.webp" srcset="img/anthracite-aluminium-corner-bay-window-installed-white-wall-red-fascia-480.webp 480w, img/anthracite-aluminium-corner-bay-window-installed-white-wall-red-fascia-800.webp 800w, img/anthracite-aluminium-corner-bay-window-installed-white-wall-red-fascia-1200.webp 1200w" sizes="(min-width: 1000px) 25vw, 50vw" width="1200" height="1600" alt="Anthracite aluminium corner bay window installed white wall red fascia" loading="lazy" decoding="async"><figcaption><b>Corner bay window</b> Anthracite aluminium</figcaption></figure>
+      <figure class="w-d"><img src="img/steel-carport-pergola-corrugated-roof-solar-panels-residential-sa-800.webp" srcset="img/steel-carport-pergola-corrugated-roof-solar-panels-residential-sa-480.webp 480w, img/steel-carport-pergola-corrugated-roof-solar-panels-residential-sa-800.webp 800w, img/steel-carport-pergola-corrugated-roof-solar-panels-residential-sa-1200.webp 1200w" sizes="(min-width: 1000px) 25vw, 50vw" width="1200" height="1600" alt="Steel carport pergola corrugated roof solar panels residential" loading="lazy" decoding="async"><figcaption><b>Carport &amp; pergola</b> Steel, corrugated roof</figcaption></figure>
+      <figure class="w-e"><img src="img/white-aluminium-window-3-pane-residential-sandstone-brick-installed-800.webp" srcset="img/white-aluminium-window-3-pane-residential-sandstone-brick-installed-480.webp 480w, img/white-aluminium-window-3-pane-residential-sandstone-brick-installed-800.webp 800w, img/white-aluminium-window-3-pane-residential-sandstone-brick-installed-1200.webp 1200w, img/white-aluminium-window-3-pane-residential-sandstone-brick-installed-1600.webp 1600w" sizes="(min-width: 1000px) 25vw, 50vw" width="1600" height="1600" alt="White aluminium window 3-pane residential sandstone brick installed" loading="lazy" decoding="async"><figcaption><b>3-pane window</b> White aluminium</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- GALLERY PREVIEW -->
-<section class="gallery-preview section-light">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">Our Work</span>
-      <h2 class="section-title">Recent Projects</h2>
-      <p class="section-sub">A selection of completed projects across Gauteng.</p>
-    </div>
-    <div class="gallery-preview-grid">
-      <a href="gallery.html" class="gp-item reveal" style="background-image:url('images/anthracite-aluminium-panoramic-window-5-pane-installed-dark-cladding.jpeg')">
-        <div class="gp-overlay"><span>Aluminium Windows</span></div>
-      </a>
-      <a href="gallery.html" class="gp-item reveal" style="background-image:url('images/glass-balustrade-staircase-completed-modern.jpeg')">
-        <div class="gp-overlay"><span>Glass Balustrades</span></div>
-      </a>
-      <a href="gallery.html" class="gp-item reveal" style="background-image:url('images/steel-laser-cut-geometric-gate-pergola-under-construction-arabic-villa.jpeg')">
-        <div class="gp-overlay"><span>Steel Fabrication</span></div>
-      </a>
-      <a href="gallery.html" class="gp-item reveal" style="background-image:url('images/carpentry-woodwork.jpg')">
-        <div class="gp-overlay"><span>Carpentry</span></div>
-      </a>
-      <a href="gallery.html" class="gp-item reveal gp-wide" style="background-image:url('images/renovations-property-improvements.jpg')">
-        <div class="gp-overlay"><span>Renovations</span></div>
-      </a>
-    </div>
-    <div class="text-center mt-4 reveal">
-      <a href="gallery.html" class="btn-navy">View Full Gallery <i class="bi bi-arrow-right"></i></a>
-    </div>
+<section class="section">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label"><span>03</span> How a job runs</p>
+      <h2>No surprises between the quote and the handover.</h2>
+    </header>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Discover</h3><p>We look at the site and listen: what it&rsquo;s for, how it will be used, and what you want to spend.</p></li>
+      <li><span class="n">02</span><h3>Plan &amp; specify</h3><p>Measurements, design, materials, price and timeline are confirmed in writing before anything is cut.</p></li>
+      <li><span class="n">03</span><h3>Make &amp; deliver</h3><p>We manufacture, fabricate or supply what was agreed, or carry out the building work.</p></li>
+      <li><span class="n">04</span><h3>Install &amp; complete</h3><p>We fit it, clean up, and walk through the finished work with you against what was agreed.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- CTA BANNER -->
-<section class="cta-banner">
-  <div class="container cta-inner reveal">
+<section class="section section-paper">
+  <div class="wrap split">
     <div>
-      <h2>Ready to Start Your Project?</h2>
-      <p>Contact Wilfred today for a free, no-obligation site visit and quotation.</p>
+      <p class="label"><span>04</span> Who we work with</p>
+      <h2>Homeowners and the trade.</h2>
+      <p>We work directly for homeowners, landlords and commercial property owners, and we supply and install for contractors, developers, kitchen outlets, furniture retailers and hardware stores that need a reliable maker behind them.</p>
+      <a class="link-arrow" href="about.html">More about WIMVA <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="cta-actions">
-      <a href="contact.html" class="btn-cta-primary">Get a Free Quote</a>
-      <a href="tel:+27656499256" class="btn-cta-secondary"><i class="bi bi-telephone-fill"></i> 065 649 9256</a>
+    <div class="who">
+      <div class="who-card"><h3>Direct customers</h3><p>Homeowners &middot; Landlords &middot; Commercial property owners</p><p class="who-note">Custom products, fitting and project-based work.</p></div>
+      <div class="who-card"><h3>Trade &amp; supply</h3><p>Retailers &middot; Hardware stores &middot; Contractors &middot; Developers</p><p class="who-note">Repeatable product ranges, made to your specification.</p></div>
     </div>
   </div>
 </section>
 
-<script>
-(function(){
-  const slides=document.querySelectorAll('.hero-slide');
-  const dots=document.querySelectorAll('.dot');
-  let cur=0,timer;
-  function go(n){
-    slides[cur].classList.remove('active');
-    dots[cur].classList.remove('active');
-    cur=(n+slides.length)%slides.length;
-    slides[cur].classList.add('active');
-    dots[cur].classList.add('active');
-  }
-  function next(){go(cur+1);}
-  function start(){timer=setInterval(next,5500);}
-  function reset(){clearInterval(timer);start();}
-  document.getElementById('slideNext').addEventListener('click',()=>{go(cur+1);reset();});
-  document.getElementById('slidePrev').addEventListener('click',()=>{go(cur-1);reset();});
-  dots.forEach(d=>d.addEventListener('click',()=>{go(+d.dataset.index);reset();}));
-  start();
-})();
-</script>
+</main>
+<section class="cta-band">
+  <div class="wrap cta-row">
+    <p class="cta-line">Let&rsquo;s build something<br>that works.</p>
+    <div class="cta-actions">
+      <a class="btn btn-gold" href="contact.html">Request a quote <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-line-light" href="https://wa.me/27656499256?text=Hi%20Wilfred%2C%20I%20would%20like%20a%20quote%20from%20WIMVA%20Projects."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.3 19Z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.6.2a8.6 8.6 0 0 1-4.6-4.4c-.4-1-.3-2 .1-2.9Z"/></svg> WhatsApp Wilfred</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="images/Logo.png" width="372" height="170" alt="WIMVA Projects (Pty) Ltd" loading="lazy">
+      <p>Furniture, carpentry, welding, aluminium and glass, renovations and building work. Made to specification, supplied and installed across Gauteng.</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Pages</h2>
+      <ul class="foot-list"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Projects</a></li><li><a href="shop.html">Products</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Talk to Wilfred</h2>
+      <ul class="foot-list foot-contact">
+        <li><a href="tel:+27656499256"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg> 065 649 9256</a></li>
+        <li><a href="https://wa.me/27656499256?text=Hi%20Wilfred%2C%20I%20have%20a%20question%20for%20WIMVA%20Projects."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.3 19Z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.6.2a8.6 8.6 0 0 1-4.6-4.4c-.4-1-.3-2 .1-2.9Z"/></svg> WhatsApp</a></li>
+        <li><a href="mailto:enquiries@wimvaprojects.co.za"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg> enquiries@wimvaprojects.co.za</a></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> Gauteng, South Africa</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Hours</h2>
+      <dl class="hours"><dt>Mon&ndash;Fri</dt><dd>07:30&ndash;17:00</dd><dt>Saturday</dt><dd>08:00&ndash;13:00</dd><dt>Sunday</dt><dd>Closed</dd></dl>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>&copy; 2026 WIMVA Projects (Pty) Ltd</span><span>Building. Creating. Transforming.</span></div>
+</footer>
+<script src="js/wimva.js?v=202612061930" defer></script>
 </body>
 </html>

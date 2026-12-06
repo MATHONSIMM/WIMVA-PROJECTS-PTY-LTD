@@ -1,0 +1,147 @@
+/* WIMVA Projects - small enhancements. The site is fully readable without this file. */
+(function () {
+  'use strict';
+
+  // Header shadow on scroll + mobile menu
+  var head = document.querySelector('.site-head');
+  var onScroll = function () { if (head) head.classList.toggle('is-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var menuBtn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); }
+    });
+  }
+
+  // Hero slideshow
+  var slider = document.querySelector('[data-slider]');
+  if (slider) {
+    var slides = slider.querySelectorAll('.slide');
+    var cap = slider.querySelector('.slide-cap');
+    var count = slider.querySelector('.slide-count b');
+    var bar = slider.querySelector('.slide-progress i');
+    var toggle = slider.querySelector('[data-toggle]');
+    var DUR = 6000, i = 0, timer = null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = reduced, hover = false;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var icon = function (name) {
+      return name === 'play' ? '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>'
+        : '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+    };
+    var restartBar = function () {
+      if (!bar) return;
+      bar.classList.remove('run'); void bar.offsetWidth;
+      if (!paused && !hover) { bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('run'); }
+    };
+    var schedule = function () {
+      clearTimeout(timer);
+      if (!paused && !hover) timer = setTimeout(function () { go(i + 1); }, DUR);
+      restartBar();
+    };
+    var go = function (n) {
+      slides[i].classList.remove('is-on');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-on');
+      if (cap) cap.textContent = slides[i].getAttribute('data-cap') || '';
+      if (count) count.textContent = pad(i + 1);
+      // warm up the next photo so the crossfade never shows a half-loaded image
+      var next = slides[(i + 1) % slides.length].querySelector('img');
+      if (next && next.loading === 'lazy') next.loading = 'eager';
+      schedule();
+    };
+    var setPaused = function (p) {
+      paused = p;
+      if (toggle) { toggle.innerHTML = icon(p ? 'play' : 'pause'); toggle.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow'); }
+      schedule();
+    };
+    slider.querySelector('[data-next]').addEventListener('click', function () { go(i + 1); });
+    slider.querySelector('[data-prev]').addEventListener('click', function () { go(i - 1); });
+    if (toggle) toggle.addEventListener('click', function () { setPaused(!paused); });
+    slider.addEventListener('mouseenter', function () { hover = true; schedule(); });
+    slider.addEventListener('mouseleave', function () { hover = false; schedule(); });
+    slider.addEventListener('focusin', function () { hover = true; schedule(); });
+    slider.addEventListener('focusout', function () { hover = false; schedule(); });
+    var x0 = null;
+    slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+    var second = slides[1] && slides[1].querySelector('img');
+    if (second) second.loading = 'eager';
+    setPaused(paused);
+  }
+
+  // Gallery filters + lightbox
+  var grid = document.getElementById('gallery');
+  if (grid) {
+    var chips = document.querySelectorAll('.chip');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var f = c.getAttribute('data-filter');
+        chips.forEach(function (o) { var on = o === c; o.classList.toggle('is-on', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        grid.querySelectorAll('.g-item').forEach(function (it) { it.hidden = !(f === 'all' || it.getAttribute('data-cat') === f); });
+      });
+    });
+    var lb = document.getElementById('lightbox');
+    if (lb && typeof lb.showModal === 'function') {
+      var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'), cur = 0;
+      var visible = function () { return Array.prototype.filter.call(grid.querySelectorAll('.g-item'), function (it) { return !it.hidden; }); };
+      var show = function (k) {
+        var items = visible(); if (!items.length) return;
+        cur = (k + items.length) % items.length;
+        var a = items[cur].querySelector('a');
+        // never stretch a photo past its own size; that is what made the old slideshow blurry
+        lbImg.style.maxWidth = 'min(100%, ' + a.getAttribute('data-w') + 'px)';
+        lbImg.src = a.getAttribute('href');
+        lbImg.alt = items[cur].querySelector('img').alt;
+        lbCap.textContent = items[cur].querySelector('figcaption').textContent;
+      };
+      grid.addEventListener('click', function (e) {
+        var a = e.target.closest('.g-item a'); if (!a) return;
+        e.preventDefault();
+        show(visible().indexOf(a.parentNode)); lb.showModal();
+      });
+      lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+      lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+      lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+    }
+  }
+
+  // Contact form: Formspree when configured, otherwise WhatsApp with the message filled in
+  var form = document.getElementById('quote-form');
+  if (form) {
+    var note = form.querySelector('.form-note');
+    form.addEventListener('submit', function (e) {
+      if (form._gotcha && form._gotcha.value) { e.preventDefault(); return; }
+      var d = new FormData(form);
+      var action = form.getAttribute('action');
+      if (!action) {
+        e.preventDefault();
+        var lines = ['Hi Wilfred, I would like a quote.', 'Name: ' + d.get('name'), 'Phone: ' + d.get('phone')];
+        if (d.get('email')) lines.push('Email: ' + d.get('email'));
+        lines.push('Service: ' + d.get('service'));
+        if (d.get('area')) lines.push('Area: ' + d.get('area'));
+        lines.push('Details: ' + d.get('message'));
+        note.textContent = 'Opening WhatsApp with your message. Press send there to reach Wilfred.';
+        window.location.href = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n'));
+        return;
+      }
+      e.preventDefault();
+      note.textContent = 'Sending...';
+      fetch(action, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); note.textContent = 'Thank you. Wilfred will be in touch soon.'; })
+        .catch(function () { note.textContent = 'That did not go through. Please call or WhatsApp 065 649 9256.'; });
+    });
+  }
+})();

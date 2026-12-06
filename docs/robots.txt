@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mathonsimm.github.io/wimva-projects-pty-ltd/sitemap.xml
