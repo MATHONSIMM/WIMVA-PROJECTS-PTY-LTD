@@ -71,6 +71,9 @@ ICONS = {
     'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
     'pause': '<path d="M9 6v12M15 6v12"/>',
     'play': '<path d="M8 5v14l11-7Z"/>',
+    'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    'moon': '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+    'install': '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/>',
     'whatsapp': '<path d="M4 20l1.3-4A8 8 0 1 1 8.3 19Z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.6.2a8.6 8.6 0 0 1-4.6-4.4c-.4-1-.3-2 .1-2.9Z"/>',
 }
 
@@ -151,6 +154,10 @@ def header(active, svc=''):
       <ul>{links}</ul>
       <a class="nav-phone" href="tel:+{PHONE_INTL}">{icon('phone')} {PHONE}</a>
     </nav>
+    <div class="head-tools">
+      <button class="icon-btn install-btn" type="button" hidden aria-label="Install the WIMVA app" title="Install the WIMVA app">{icon('install')}</button>
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark">{icon('sun', 'ic sun')}{icon('moon', 'ic moon')}</button>
+    </div>
     <a class="btn btn-gold head-cta" href="contact.html">Get a quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{icon('menu')}<span class="sr">Menu</span></button>
   </div>
@@ -204,6 +211,8 @@ LD = {
         {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '08:00', 'closes': '13:00'}],
 }
 
+THEME_JS = """<script>(function(){var t;try{t=localStorage.getItem('wimva-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>"""
+
 def page(name, meta, body):
     canon = SITE + ('' if name == 'index' else name + '.html')
     ld = f'<script type="application/ld+json">{json.dumps(LD)}</script>' if name in ('index', 'contact') else ''
@@ -225,7 +234,13 @@ def page(name, meta, body):
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}img/patio-enclosure-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1B2B5E">
+<meta name="color-scheme" content="light dark">
+{THEME_JS}
 <link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WIMVA"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 {preload}<link rel="stylesheet" href="css/wimva.css?v={VERSION}">
@@ -237,6 +252,11 @@ def page(name, meta, body):
 {body}
 </main>
 {footer()}
+<dialog class="install-help" id="install-help" aria-labelledby="ih-title">
+  <h2 id="ih-title">Add WIMVA to your home screen</h2>
+  <ol><li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. WIMVA opens like an app.</li></ol>
+  <form method="dialog"><button class="btn btn-navy">Got it</button></form>
+</dialog>
 <script src="js/wimva.js?v={VERSION}" defer></script>
 </body>
 </html>
@@ -275,6 +295,13 @@ def main():
         built.append(name)
     urls = ''.join(f'<url><loc>{SITE}{"" if n == "index" else n + ".html"}</loc></url>' for n in built if n != '404')
     open(os.path.join(DOCS, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    # service worker: caches the pages, styles and fonts so the installed app opens fast and works offline
+    core = ['./', 'index.html'] + [f'{n}.html' for n in built] + ['css/wimva.css?v=' + VERSION, 'js/wimva.js?v=' + VERSION,
+            'site.webmanifest', 'images/Logo.png', 'img/favicon.png', 'img/icon-192.png'] + \
+           ['fonts/' + f for f in sorted(os.listdir(os.path.join(DOCS, 'fonts')))]
+    core = list(dict.fromkeys(core))
+    sw = open(os.path.join(HERE, 'sw.template.js')).read().replace('__VERSION__', VERSION).replace('__CORE__', json.dumps(core))
+    open(os.path.join(DOCS, 'sw.js'), 'w').write(sw)
     open(os.path.join(DOCS, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
     print('built', built)
 

@@ -19,6 +19,48 @@
     });
   }
 
+  // Light / dark theme (the choice is remembered on this device)
+  var root = document.documentElement;
+  var themeBtn = document.querySelector('.theme-btn');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var applyTheme = function (t, save) {
+    root.setAttribute('data-theme', t);
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0B1226' : '#1B2B5E');
+    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    if (save) { try { localStorage.setItem('wimva-theme', t); } catch (e) {} }
+  };
+  applyTheme(root.getAttribute('data-theme') || 'light', false);
+  if (themeBtn) themeBtn.addEventListener('click', function () { applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var follow = function (e) { var saved = null; try { saved = localStorage.getItem('wimva-theme'); } catch (x) {} if (!saved) applyTheme(e.matches ? 'dark' : 'light', false); };
+    if (mq.addEventListener) mq.addEventListener('change', follow);
+  }
+
+  // Installable app: service worker + install button
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  var installBtn = document.querySelector('.install-btn');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    if (installBtn && !standalone) installBtn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () { deferred = null; if (installBtn) installBtn.hidden = true; });
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (installBtn && isIOS && !standalone) installBtn.hidden = false;
+  if (installBtn) installBtn.addEventListener('click', function () {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; installBtn.hidden = true; });
+    } else {
+      var help = document.getElementById('install-help');
+      if (help && help.showModal) help.showModal();
+    }
+  });
+
   // Services dropdown: hover on desktop, tap the arrow on phones, Esc or click outside to close
   var menu = document.querySelector('.has-menu');
   if (menu) {
