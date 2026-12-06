@@ -659,3 +659,4 @@ body.cart-lock{overflow:hidden}
 @media (max-width:480px){.add-btn{font-size:.86rem;padding:11px 8px;gap:6px}.add-btn .ic{display:none}.p-media .badge{left:8px;top:8px}}
 .form[hidden],[hidden].acct-card,.done[hidden]{display:none}
 .opt input{width:18px;height:18px;flex:none}
+.acct-h{font-size:clamp(1.8rem,1.4rem + 1.4vw,2.4rem);margin:0 0 8px}
