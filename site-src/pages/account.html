@@ -1,0 +1,44 @@
+<!-- {"title": "My account | WIMVA Projects", "description": "Sign in to WIMVA Projects with Google, Facebook, Apple or email to check out faster and see your order requests.", "nav": "account"} -->
+<section class="section acct-section">
+  <div class="wrap acct-wrap">
+    <div class="acct-card" id="acct-auth">
+      <p class="kicker">My account</p>
+      <h1 id="acct-title">Sign in to WIMVA</h1>
+      <p class="acct-sub">Check out faster and keep track of your order requests.</p>
+      <div class="acct-demo" id="acct-demo" hidden><b>Demo mode.</b> Sign-in isn&rsquo;t connected yet, so accounts are saved on this device only and passwords aren&rsquo;t checked. Google, Facebook and Apple will work once it&rsquo;s connected.</div>
+      <div class="social">
+        <button type="button" class="social-btn" data-provider="google">{{icon google}}<span>Continue with Google</span></button>
+        <button type="button" class="social-btn" data-provider="facebook">{{icon facebook}}<span>Continue with Facebook</span></button>
+        <button type="button" class="social-btn apple" data-provider="apple">{{icon apple}}<span>Continue with Apple</span></button>
+      </div>
+      <p class="or"><span>or use your email</span></p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab is-on" aria-selected="true" data-tab="signin">Sign in</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="signup">Create account</button>
+      </div>
+      <form class="form acct-form" id="form-signin" novalidate>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <button class="btn btn-gold" type="submit">Sign in</button>
+        <button type="button" class="link-btn" id="forgot">Forgot your password?</button>
+      </form>
+      <form class="form acct-form" id="form-signup" hidden novalidate>
+        <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Password <i>(at least 8 characters)</i></span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+        <label class="consent"><input type="checkbox" name="consent" required> I agree that WIMVA Projects may store these details to manage my orders.</label>
+        <button class="btn btn-gold" type="submit">Create account</button>
+      </form>
+      <p class="form-note" id="acct-note" role="status"></p>
+    </div>
+    <div class="acct-card" id="acct-profile" hidden>
+      <p class="kicker">My account</p>
+      <h1>Hi <span id="p-name"></span></h1>
+      <p class="acct-sub"><span id="p-email"></span> <span class="badge in" id="p-provider"></span></p>
+      <div class="acct-actions"><a class="btn btn-gold" href="shop.html">Go to the shop</a><button type="button" class="btn btn-line" id="signout">Sign out</button></div>
+      <h2 class="orders-h">My order requests</h2>
+      <div id="orders"></div>
+    </div>
+  </div>
+</section>

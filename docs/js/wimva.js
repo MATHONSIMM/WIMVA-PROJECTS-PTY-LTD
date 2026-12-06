@@ -41,7 +41,9 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
-  var installBtn = document.querySelector('.install-btn');
+  var installBtns = document.querySelectorAll('.install-btn');
+  var installBtn = installBtns.length ? { set hidden(v) { installBtns.forEach(function (b) { b.hidden = v; }); },
+    addEventListener: function (t, f) { installBtns.forEach(function (b) { b.addEventListener(t, f); }); } } : null;
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) {

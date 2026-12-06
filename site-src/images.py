@@ -20,6 +20,7 @@ SKIP = {'building-construction.jpg', 'carpentry-woodwork.jpg', 'furniture-manufa
 def category(name):
     n = name.lower()
     if 'smoker' in n or 'product-render' in n or 'product-yard' in n: return 'products'
+    if 'enclosure-patio-room' in n: return 'aluminium'
     if 'patio' in n or 'canopy' in n or 'skylight' in n or 'water-feature' in n: return 'outdoor'
     if 'aluminium' in n: return 'aluminium'
     if 'staircase' in n or 'balustrade' in n: return 'stairs'
@@ -76,22 +77,10 @@ def main():
         for wd in widths:
             r = im if wd == im.width else im.resize((wd, round(im.height * wd / im.width)), Image.LANCZOS)
             r.save(os.path.join(OUT, f'{slug}-{wd}.webp'), 'WEBP', quality=80, method=6)
-        big = widths[-1]
-        (im if big == im.width else im.resize((big, round(im.height * big / im.width)), Image.LANCZOS)).save(os.path.join(OUT, f'{slug}.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
         out.append({'slug': slug, 'cat': category(name), 'title': title(name), 'w': im.width, 'h': im.height, 'widths': widths, 'cropped': cropped})
     json.dump(out, open(os.path.join(os.path.dirname(__file__), 'images.json'), 'w'), indent=1)
     print(len(out), 'images;', sum(o['cropped'] for o in out), 'cropped;', {c: sum(o['cat'] == c for o in out) for c in sorted({o['cat'] for o in out})})
 
-    # transparent logo (navy background keyed out) for light backgrounds and the favicon
-    lg = Image.open(os.path.join(SRC, 'Logo.png')).convert('RGBA')
-    px = lg.load()
-    for y in range(lg.height):
-        for x in range(lg.width):
-            r, g, b, a = px[x, y]
-            lum = 0.3 * r + 0.59 * g + 0.11 * b
-            if b > r + 25 and lum < 110:  # navy background
-                px[x, y] = (r, g, b, 0)
-    lg.save(os.path.join(OUT, 'wimva-logo-mark.png'), optimize=True)
 
 if __name__ == '__main__':
     main()

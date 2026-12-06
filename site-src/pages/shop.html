@@ -1,78 +1,66 @@
-<!-- {"title": "Products | Made-to-Order Ranges & Custom Smokers | WIMVA", "description": "Made-to-order kitchens, wardrobes, office furniture, security gates, aluminium doors and custom-built smokers from WIMVA Projects. Ask for a quote on WhatsApp.", "nav": "shop"} -->
-<section class="page-head">
-  <div class="wrap page-head-grid">
+<!-- {"title": "Shop | Aluminium Windows, Doors, Patio Rooms & Smokers | WIMVA", "description": "Shop WIMVA aluminium windows and doors, patio rooms, glass balustrades, steel carports and custom-built smokers. Add to cart and send your order request.", "nav": "shop"} -->
+<section class="page-head page-head-shop">
+  <div class="wrap shop-head">
     <div>
-      <p class="kicker">Products</p>
-      <h1>Made to order, for homes and the trade.</h1>
+      <p class="kicker">Shop</p>
+      <h1>Made by WIMVA, ready to order.</h1>
     </div>
-    <p class="page-lede">Everything here is built to your sizes and finish, so prices are quoted per order. Retailers, contractors and developers can order repeatable ranges.</p>
+    <p class="page-lede">Add what you need to your cart and send the order. Out-of-stock items are built to order, usually in 2 to 3 weeks.</p>
   </div>
 </section>
-
-<section class="section section-tight">
-  <div class="wrap feature">
-    <figure class="feature-media frame">{{img custom-built-smoker-dimensions-spec-sheet|(min-width: 1000px) 50vw, 100vw|| Custom-built smoker shown from the front, side, back and top with its main dimensions}}</figure>
-    <div class="feature-body">
-      <p class="label">Featured product</p>
-      <h2>Custom-built smoker</h2>
-      <p>A heavy-duty steel offset smoker for smoking, grilling and roasting, with a large cooking chamber, a separate firebox and a chimney. Good for homes, catering, events and small food businesses.</p>
-      <dl class="specs">
-        <div><dt>Overall length</dt><dd>2000 mm</dd></div>
-        <div><dt>Main chamber</dt><dd>1200 mm long, 400 mm diameter</dd></div>
-        <div><dt>Firebox</dt><dd>500 mm long, 400 mm diameter</dd></div>
-        <div><dt>Width</dt><dd>600 mm</dd></div>
-      </dl>
-      <p class="fine">Standard size shown. Custom sizes can be built; dimensions are approximate.</p>
-      <a class="btn btn-gold" href="{{wa Hi Wilfred, I am interested in the custom-built smoker. Please send me a price.}}">{{icon whatsapp}} Ask for a price</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section-paper">
+<section class="section section-tight shop">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Product ranges</p>
-      <h2>Ranges we make again and again.</h2>
-    </header>
-    <div class="ranges">
-      <article class="range">
-        <h3>Modular kitchens</h3><p>Base units, wall units, corner units and pantry units, with countertops fitted.</p>
-        <a class="link-arrow" href="{{wa Hi Wilfred, I would like a quote for a modular kitchen.}}">Ask about kitchens {{icon arrow}}</a>
-      </article>
-      <article class="range">
-        <h3>Bedroom storage</h3><p>Built-in, sliding and mirrored wardrobes, chests of drawers and bedside cabinets.</p>
-        <a class="link-arrow" href="{{wa Hi Wilfred, I would like a quote for wardrobes or bedroom storage.}}">Ask about wardrobes {{icon arrow}}</a>
-      </article>
-      <article class="range">
-        <h3>Home storage</h3><p>Shoe racks, linen cupboards, utility cupboards and general storage units.</p>
-        <a class="link-arrow" href="{{wa Hi Wilfred, I would like a quote for home storage units.}}">Ask about storage {{icon arrow}}</a>
-      </article>
-      <article class="range">
-        <h3>Office furniture</h3><p>Desks, filing cabinets, reception counters and boardroom tables.</p>
-        <a class="link-arrow" href="{{wa Hi Wilfred, I would like a quote for office furniture.}}">Ask about office furniture {{icon arrow}}</a>
-      </article>
-      <article class="range">
-        <h3>Steel products</h3><p>Security gates, burglar bars, steel frames, racks and custom metal products.</p>
-        <a class="link-arrow" href="{{wa Hi Wilfred, I would like a quote for steel products.}}">Ask about steel {{icon arrow}}</a>
-      </article>
-      <article class="range">
-        <h3>Aluminium doors &amp; windows</h3><p>Entrance, pivot, flush and bi-fold doors and windows in standard and custom sizes.</p>
-        <a class="link-arrow" href="{{wa Hi Wilfred, I would like a quote for aluminium doors or windows.}}">Ask about aluminium {{icon arrow}}</a>
-      </article>
+    {{demo}}
+    <div class="shop-bar">
+      <label class="search"><span class="sr">Search products</span>{{icon search}}<input type="search" id="shop-q" placeholder="Search windows, doors, smokers..." autocomplete="off"></label>
+      <label class="sel"><span>Availability</span>
+        <select id="shop-stock"><option value="all">All</option><option value="in">In stock</option><option value="out">Out of stock (built to order)</option></select>
+      </label>
+      <label class="sel"><span>Sort by</span>
+        <select id="shop-sort">
+          <option value="featured">Featured</option>
+          <option value="az">Name: A to Z</option>
+          <option value="za">Name: Z to A</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
+      </label>
+    </div>
+    {{shopgrid}}
+    <div class="shop-foot">
+      <p class="shop-count" id="shop-count" aria-live="polite"></p>
+      <div class="shop-empty" id="shop-empty" hidden>
+        <h3>Nothing matches that search.</h3>
+        <p>Try another word, or <a href="{{wa Hi Wilfred, I am looking for a product that is not in the shop.}}">ask Wilfred on WhatsApp</a>. We make most things to order.</p>
+        <button type="button" class="btn btn-navy" id="shop-reset">Clear filters</button>
+      </div>
     </div>
   </div>
 </section>
-
-<section class="section">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Doors</p>
-      <h2>A few door designs.</h2>
-    </header>
-    <div class="doors">
-      <figure>{{img black-aluminium-flush-door-product-yard|(min-width: 1000px) 30vw, 50vw|| Black aluminium flush door standing in the yard before delivery}}<figcaption><b>Flush door</b> Black aluminium, ready for delivery</figcaption></figure>
-      <figure>{{img bronze-aluminium-entrance-door-diagonal-pattern-sidelight-product-render|(min-width: 1000px) 30vw, 50vw|| Bronze aluminium entrance door with a diagonal glass pattern and sidelight}}<figcaption><b>Entrance door with sidelight</b> Bronze, diagonal glass pattern (design drawing)</figcaption></figure>
-      <figure>{{img anthracite-aluminium-pivot-door-geometric-glass-panels-wimva|(min-width: 1000px) 30vw, 50vw|| Anthracite aluminium pivot door with geometric glass panels}}<figcaption><b>Pivot door</b> Anthracite, geometric glass</figcaption></figure>
+<section class="section section-paper section-tight">
+  <div class="wrap made-to-order">
+    <div>
+      <p class="label">Also made to order</p>
+      <h2>Kitchens, wardrobes and office furniture.</h2>
+      <p>Cabinetry is built to your measurements, so it&rsquo;s quoted per job rather than sold off the shelf.</p>
     </div>
+    <a class="btn btn-navy" href="service-furniture.html">See furniture &amp; cabinetry {{icon arrow}}</a>
   </div>
 </section>
+<dialog class="quick" id="quick" aria-labelledby="quick-name">
+  <button type="button" class="lb-btn quick-close" aria-label="Close">{{icon close}}</button>
+  <div class="quick-grid">
+    <div class="quick-media"><img alt="" id="quick-img"></div>
+    <div class="quick-body">
+      <p class="p-type" id="quick-type"></p>
+      <h2 id="quick-name"></h2>
+      <p class="quick-stock" id="quick-stock"></p>
+      <p id="quick-desc"></p>
+      <p class="p-price quick-price" id="quick-price"></p>
+      <div class="p-actions" id="quick-actions"></div>
+      <p class="fine" id="quick-note"></p>
+    </div>
+  </div>
+</dialog>

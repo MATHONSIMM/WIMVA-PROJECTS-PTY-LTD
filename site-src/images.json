@@ -39,6 +39,32 @@
   "cropped": true
  },
  {
+  "slug": "anthracite-aluminium-glass-enclosure-patio-room-corner-view-completed-wimva",
+  "cat": "aluminium",
+  "title": "Anthracite aluminium glass enclosure patio room corner view completed",
+  "w": 1280,
+  "h": 960,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "slug": "anthracite-aluminium-glass-enclosure-patio-room-front-view-completed-wimva",
+  "cat": "aluminium",
+  "title": "Anthracite aluminium glass enclosure patio room front view completed",
+  "w": 1280,
+  "h": 960,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "cropped": false
+ },
+ {
   "slug": "anthracite-aluminium-glass-patio-enclosure-lean-to-completed-evening-sa",
   "cat": "outdoor",
   "title": "Anthracite aluminium glass patio enclosure lean to completed evening",
@@ -422,6 +448,19 @@
    710
   ],
   "cropped": true
+ },
+ {
+  "slug": "dark-bronze-aluminium-glass-enclosure-patio-room-straight-front-marble-floor-wimva",
+  "cat": "aluminium",
+  "title": "Dark bronze aluminium glass enclosure patio room straight front marble floor",
+  "w": 1280,
+  "h": 960,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "cropped": false
  },
  {
   "slug": "dark-marble-floating-staircase-full-glass-enclosure-modern",

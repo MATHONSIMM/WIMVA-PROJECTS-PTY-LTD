@@ -1,0 +1,44 @@
+<!-- {"title": "Checkout | WIMVA Projects", "description": "Review your cart and send your order request to WIMVA Projects.", "nav": "shop"} -->
+<section class="page-head page-head-svc">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="shop.html">Shop</a><span aria-hidden="true">/</span>Checkout</nav>
+    <h1>Checkout</h1>
+    <p class="page-lede">Send your order request. Wilfred confirms measurements, delivery and the final price before anything is made or paid.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap checkout-grid" id="checkout">
+    <form class="form" id="checkout-form" novalidate>
+      <div class="acct-hint" id="acct-hint"><span>Have an account? <a href="account.html?next=checkout.html">Sign in</a> to fill this in and keep a record of your orders.</span></div>
+      <div class="field-row">
+        <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span>Delivery address <i>(or suburb)</i></span><input name="address" autocomplete="street-address" required></label>
+      <fieldset class="options">
+        <legend>How should we get it to you?</legend>
+        <label class="opt"><input type="radio" name="delivery" value="Delivery and installation" checked><span><b>Delivery and installation</b> We deliver and fit it</span></label>
+        <label class="opt"><input type="radio" name="delivery" value="Delivery only"><span><b>Delivery only</b> You arrange fitting</span></label>
+        <label class="opt"><input type="radio" name="delivery" value="Collect"><span><b>Collect</b> From our workshop</span></label>
+      </fieldset>
+      <label class="field"><span>Notes <i>(sizes, colours, timing)</i></span><textarea name="notes" rows="3"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" required> I agree that WIMVA Projects may use these details to contact me about this order.</label>
+      <button class="btn btn-gold" type="submit">Send order request {{icon arrow}}</button>
+      <p class="form-note" id="checkout-note" role="status"></p>
+    </form>
+    <aside class="summary" aria-label="Order summary">
+      <h2>Your order</h2>
+      <div id="summary-items"></div>
+      <div class="cart-row total"><span>Estimated total</span><b id="summary-total">R 0</b></div>
+      {{demo}}
+      <p class="fine">No payment is taken online. You pay once the order and price are confirmed.</p>
+    </aside>
+  </div>
+  <div class="wrap done" id="checkout-done" hidden>
+    <p class="kicker">Order request sent</p>
+    <h2>Thank you. Your order number is <span id="done-number"></span>.</h2>
+    <p>WhatsApp should have opened with your order. Press <b>send</b> there so Wilfred receives it. If it didn&rsquo;t open, <a id="done-wa" href="#">tap here to send it</a> or call <a href="tel:+%PHONE_INTL%">%PHONE%</a>.</p>
+    <div class="hero-actions"><a class="btn btn-navy" href="account.html">View my orders</a><a class="btn btn-line" href="shop.html">Back to the shop</a></div>
+  </div>
+</section>
