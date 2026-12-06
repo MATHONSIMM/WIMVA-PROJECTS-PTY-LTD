@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/wimva.css?v=202612061930">
+<link rel="stylesheet" href="css/wimva.css?v=202612061950">
 
 </head>
 <body class="pg-about">
@@ -23,7 +23,19 @@
   <div class="wrap head-row">
     <a class="brand" href="index.html" aria-label="WIMVA Projects home"><img src="images/Logo.png" width="372" height="170" alt="WIMVA Projects (Pty) Ltd"></a>
     <nav class="nav" id="nav" aria-label="Main">
-      <ul><li><a href="index.html">Home</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Projects</a></li><li><a href="shop.html">Products</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="index.html">Home</a></li><li class="has-menu">
+        <a href="services.html" class="menu-top">Services</a><button type="button" class="menu-caret" aria-expanded="false" aria-controls="svc-menu"><span class="sr">Show services</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega" id="svc-menu">
+          <div class="mega-inner">
+            <ul class="mega-list"><li><a href="service-aluminium.html"><b>Aluminium windows &amp; doors</b><span>Top-hung, sliding, pivot and bi-fold</span></a></li><li><a href="service-glass.html"><b>Glass balustrades &amp; staircases</b><span>Frameless glass and steel stairs</span></a></li><li><a href="service-steel.html"><b>Welding &amp; metal fabrication</b><span>Gates, burglar bars, railings, repairs</span></a></li><li><a href="service-outdoor.html"><b>Carports, patios &amp; roofs</b><span>Carports, enclosures and skylights</span></a></li><li><a href="service-furniture.html"><b>Furniture &amp; cabinetry</b><span>Kitchens, wardrobes, office furniture</span></a></li><li><a href="service-carpentry.html"><b>Carpentry &amp; woodwork</b><span>Doors, frames, ceilings, shelving</span></a></li><li><a href="service-renovations.html"><b>Renovations &amp; maintenance</b><span>Kitchens, bathrooms, tiling, painting</span></a></li><li><a href="service-building.html"><b>Building &amp; construction</b><span>Houses, extensions, garages, walls</span></a></li></ul>
+            <a class="mega-aside" href="contact.html">
+              <img class="mega-img" src="img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-800.webp" srcset="img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-480.webp 480w, img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-800.webp 800w, img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-1200.webp 1200w, img/anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva-1600.webp 1600w" sizes="260px" width="1600" height="1600" alt="" loading="lazy" decoding="async">
+              <span><b>Not sure what you need?</b>Send us photos of the job and we&rsquo;ll tell you.</span>
+            </a>
+          </div>
+          <a class="mega-all" href="services.html">All services <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li><li><a href="gallery.html">Projects</a></li><li><a href="shop.html">Products</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="contact.html">Contact</a></li></ul>
       <a class="nav-phone" href="tel:+27656499256"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg> 065 649 9256</a>
     </nav>
     <a class="btn btn-gold head-cta" href="contact.html">Get a quote</a>
@@ -45,7 +57,7 @@
   <div class="wrap split split-media">
     <figure class="frame"><img src="img/anthracite-aluminium-glass-patio-enclosure-lean-to-under-construction-sa-800.webp" srcset="img/anthracite-aluminium-glass-patio-enclosure-lean-to-under-construction-sa-480.webp 480w, img/anthracite-aluminium-glass-patio-enclosure-lean-to-under-construction-sa-800.webp 800w, img/anthracite-aluminium-glass-patio-enclosure-lean-to-under-construction-sa-1200.webp 1200w" sizes="(min-width: 1000px) 45vw, 100vw" width="1200" height="1600" alt="Patio enclosure frame going up on site" loading="lazy" decoding="async"><figcaption>Patio enclosure, mid-build</figcaption></figure>
     <div class="prose">
-      <p class="label"><span>01</span> Who we are</p>
+      <p class="label">Who we are</p>
       <h2>Makers and installers, not middlemen.</h2>
       <p>We work across furniture manufacturing and cabinetry, carpentry, welding and metal fabrication, aluminium windows and doors, glass balustrades, renovations, property improvements, and building and construction.</p>
       <p>That means we can make the product, deliver it, fit it and repair it later, for homes and for commercial property. Every job is shaped around three things: your specification, the conditions on site, and the scope we agree before work starts.</p>
@@ -57,16 +69,16 @@
 <section class="section section-paper">
   <div class="wrap">
     <header class="sec-head">
-      <p class="label"><span>02</span> What you can expect</p>
+      <p class="label">What you can expect</p>
       <h2>Six things we hold ourselves to.</h2>
     </header>
     <div class="values">
-      <div><span class="n">01</span><h3>We listen first</h3><p>We start with your requirements, how the space will be used, the measurements and the budget.</p></div>
-      <div><span class="n">02</span><h3>Several trades, one team</h3><p>Cabinetry, carpentry, metalwork, renovations and construction, coordinated as one job.</p></div>
-      <div><span class="n">03</span><h3>Made to specification</h3><p>Designs, dimensions, materials and finishes follow what you agreed, not what was in stock.</p></div>
-      <div><span class="n">04</span><h3>Supply and installation</h3><p>Where it makes sense, we deliver and install what we make, so one party answers for the result.</p></div>
-      <div><span class="n">05</span><h3>Scope agreed up front</h3><p>Scope, materials, pricing, lead times and responsibilities are settled before work begins.</p></div>
-      <div><span class="n">06</span><h3>Ready for partners</h3><p>We work with retailers, contractors and property businesses as well as end customers.</p></div>
+      <div><h3>We listen first</h3><p>We start with your requirements, how the space will be used, the measurements and the budget.</p></div>
+      <div><h3>Several trades, one team</h3><p>Cabinetry, carpentry, metalwork, renovations and construction, coordinated as one job.</p></div>
+      <div><h3>Made to specification</h3><p>Designs, dimensions, materials and finishes follow what you agreed, not what was in stock.</p></div>
+      <div><h3>Supply and installation</h3><p>Where it makes sense, we deliver and install what we make, so one party answers for the result.</p></div>
+      <div><h3>Scope agreed up front</h3><p>Scope, materials, pricing, lead times and responsibilities are settled before work begins.</p></div>
+      <div><h3>Ready for partners</h3><p>We work with retailers, contractors and property businesses as well as end customers.</p></div>
     </div>
   </div>
 </section>
@@ -74,7 +86,7 @@
 <section class="section">
   <div class="wrap split">
     <div class="prose">
-      <p class="label"><span>03</span> The WIMVA way</p>
+      <p class="label">The WIMVA way</p>
       <h2>Our commitment is simple.</h2>
       <p class="big-quote">Understand the brief, agree the scope, and deliver practical products and services that meet the customer&rsquo;s requirements.</p>
     </div>
@@ -90,7 +102,7 @@
 <section class="section section-dark">
   <div class="wrap">
     <header class="sec-head">
-      <p class="label"><span>04</span> Markets we serve</p>
+      <p class="label">Markets we serve</p>
       <h2>From one window to a full product range.</h2>
     </header>
     <ul class="markets">
@@ -117,7 +129,7 @@
     </div>
     <div>
       <h2 class="foot-h">Pages</h2>
-      <ul class="foot-list"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Projects</a></li><li><a href="shop.html">Products</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-list"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Projects</a></li><li><a href="shop.html">Products</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
     <div>
       <h2 class="foot-h">Talk to Wilfred</h2>
@@ -135,6 +147,6 @@
   </div>
   <div class="wrap foot-base"><span>&copy; 2026 WIMVA Projects (Pty) Ltd</span><span>Building. Creating. Transforming.</span></div>
 </footer>
-<script src="js/wimva.js?v=202612061930" defer></script>
+<script src="js/wimva.js?v=202612061950" defer></script>
 </body>
 </html>

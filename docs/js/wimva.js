@@ -19,6 +19,32 @@
     });
   }
 
+  // Services dropdown: hover on desktop, tap the arrow on phones, Esc or click outside to close
+  var menu = document.querySelector('.has-menu');
+  if (menu) {
+    var caret = menu.querySelector('.menu-caret');
+    var desktop = window.matchMedia('(min-width: 981px) and (hover: hover)');
+    var closeT = null;
+    var setOpen = function (open) {
+      menu.classList.toggle('is-open', open);
+      caret.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    caret.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!menu.classList.contains('is-open')); });
+    menu.addEventListener('mouseenter', function () { if (desktop.matches) { clearTimeout(closeT); setOpen(true); } });
+    menu.addEventListener('mouseleave', function () { if (desktop.matches) closeT = setTimeout(function () { setOpen(false); }, 180); });
+    menu.addEventListener('focusout', function (e) { if (desktop.matches && !menu.contains(e.relatedTarget)) setOpen(false); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) { setOpen(false); caret.focus(); }
+    });
+    if (!desktop.matches && menu.querySelector('.menu-top[aria-current]')) setOpen(true);
+  }
+
+  // Old links like services.html#glass go to the new page for that service
+  if (document.body.classList.contains('pg-services') && /^#(aluminium|glass|steel|outdoor|furniture|carpentry|renovations|building)$/.test(location.hash)) {
+    location.replace('service-' + location.hash.slice(1) + '.html');
+  }
+
   // Hero slideshow
   var slider = document.querySelector('[data-slider]');
   if (slider) {

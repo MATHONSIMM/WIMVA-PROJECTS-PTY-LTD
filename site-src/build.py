@@ -39,8 +39,25 @@ GALLERY_EXCLUDE = {
 CATS = [('aluminium', 'Aluminium windows & doors'), ('stairs', 'Glass balustrades & stairs'),
         ('steel', 'Steel & welding'), ('outdoor', 'Patios & roofs')]
 
-NAV = [('index', 'index.html', 'Home'), ('about', 'about.html', 'About'), ('services', 'services.html', 'Services'),
-       ('gallery', 'gallery.html', 'Projects'), ('shop', 'shop.html', 'Products'), ('contact', 'contact.html', 'Contact')]
+NAV = [('index', 'index.html', 'Home'), ('services', 'services.html', 'Services'), ('gallery', 'gallery.html', 'Projects'),
+       ('shop', 'shop.html', 'Products'), ('about', 'about.html', 'About'), ('contact', 'contact.html', 'Contact')]
+
+# Services menu: (slug, menu name, one-line description). Each has its own page: service-<slug>.html
+SERVICES = [
+    ('aluminium', 'Aluminium windows & doors', 'Top-hung, sliding, pivot and bi-fold'),
+    ('glass', 'Glass balustrades & staircases', 'Frameless glass and steel stairs'),
+    ('steel', 'Welding & metal fabrication', 'Gates, burglar bars, railings, repairs'),
+    ('outdoor', 'Carports, patios & roofs', 'Carports, enclosures and skylights'),
+    ('furniture', 'Furniture & cabinetry', 'Kitchens, wardrobes, office furniture'),
+    ('carpentry', 'Carpentry & woodwork', 'Doors, frames, ceilings, shelving'),
+    ('renovations', 'Renovations & maintenance', 'Kitchens, bathrooms, tiling, painting'),
+    ('building', 'Building & construction', 'Houses, extensions, garages, walls'),
+]
+
+def others(current):
+    links = ''.join(f'<a href="service-{s}.html">{html.escape(n)}</a>' for s, n, _ in SERVICES if s != current)
+    return (f'<section class="others"><div class="wrap others-row"><p class="others-h">Other services</p>'
+            f'<div class="others-links">{links}</div></div></section>')
 
 ICONS = {
     'phone': '<path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
@@ -104,8 +121,28 @@ def gallery():
     return (f'<div class="chips" role="group" aria-label="Filter projects">{"".join(chips)}</div>'
             f'<div class="g-grid" id="gallery">{"".join(cards)}</div>')
 
-def header(active):
-    links = ''.join(f'<li><a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a></li>' for key, href, label in NAV)
+def header(active, svc=''):
+    items = []
+    for key, href, label in NAV:
+        cur = ' aria-current="page"' if key == active else ''
+        if key != 'services':
+            items.append(f'<li><a href="{href}"{cur}>{label}</a></li>'); continue
+        menu = ''.join(f'<li><a href="service-{s}.html"{" aria-current=\"page\"" if s == svc else ""}><b>{html.escape(n)}</b><span>{html.escape(d)}</span></a></li>'
+                       for s, n, d in SERVICES)
+        items.append(f'''<li class="has-menu">
+        <a href="{href}" class="menu-top"{cur}>{label}</a><button type="button" class="menu-caret" aria-expanded="false" aria-controls="svc-menu"><span class="sr">Show services</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega" id="svc-menu">
+          <div class="mega-inner">
+            <ul class="mega-list">{menu}</ul>
+            <a class="mega-aside" href="contact.html">
+              {img('anthracite-aluminium-panoramic-window-5-pane-installer-on-site-wimva', '260px', 'mega-img', '')}
+              <span><b>Not sure what you need?</b>Send us photos of the job and we&rsquo;ll tell you.</span>
+            </a>
+          </div>
+          <a class="mega-all" href="services.html">All services {icon('arrow')}</a>
+        </div>
+      </li>''')
+    links = ''.join(items)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
@@ -195,7 +232,7 @@ def page(name, meta, body):
 {ld}
 </head>
 <body class="pg-{name}">
-{header(meta.get('nav', name))}
+{header(meta.get('nav', name), meta.get('svc', ''))}
 <main id="main">
 {body}
 </main>
@@ -213,12 +250,13 @@ def render_tokens(body):
         if kind == 'icon': return icon(arg)
         if kind == 'wa': return wa(arg)
         if kind == 'gallery': return gallery()
+        if kind == 'others': return others(arg)
         if kind == 'formspree': return f'https://formspree.io/f/{FORMSPREE_ID}' if FORMSPREE_ID else ''
         if kind in ('img', 'imgeager'):
             parts = arg.split('|') + ['', '', '']
             return img(parts[0].strip(), parts[1].strip() or '100vw', parts[2].strip(), parts[3].strip() or None, eager=(kind == 'imgeager'))
         raise ValueError(kind)
-    body = re.sub(r'\{\{(imgeager|img|icon|wa|gallery|formspree)\s*([^}]*)\}\}', rep, body)
+    body = re.sub(r'\{\{(imgeager|img|icon|wa|gallery|formspree|others)\s*([^}]*)\}\}', rep, body)
     for k, v in {'PHONE': PHONE, 'PHONE_INTL': PHONE_INTL, 'EMAIL': EMAIL}.items():
         body = body.replace('%' + k + '%', v)
     return body
